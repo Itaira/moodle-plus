@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moodle+‎ · הסמסטר שלך בצורה נוחה יותר</title>
+<meta name="description" content="המערכת, ההגשות, המבחנים והחומרים מ־Moodle של אוניברסיטת תל אביב, במקום אחד ובעברית. לא אתר רשמי של האוניברסיטה.">
+<meta name="theme-color" content="#F4F5F7" id="themeColor">
+<!-- Landing page (docs/landing/plan.md). Light by default; dark if the person chose dark in the app (same key, mo-theme). -->
+<script>
+  (function () {
+    var t = null; try { t = localStorage.getItem('mo-theme'); } catch (e) { /* private mode */ }
+    if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<!-- Fonts are hosted here (no requests to Google): public/welcome/fonts/ -->
+<link rel="preload" href="/welcome/fonts/plex-hebrew-500-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/welcome/fonts/fonts.css">
+<link rel="stylesheet" href="/welcome/welcome.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<header class="bar">
+  <a class="brand" href="/welcome/" aria-label="Moodle+‎, לראש העמוד"><img src="/logo.svg" alt="" width="30" height="30"><bdi>Moodle+</bdi></a>
+  <nav class="nav" aria-label="ראשי">
+    <a href="#next">מה יש בפנים</a><a href="#trust">איך מתחברים</a><a href="#faq">שאלות</a>
+  </nav>
+  <div class="bar-end">
+    <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="מצב כהה">
+      <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+      <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="pill" href="/">כניסה</a>
+  </div>
+</header>
+
+<!-- One continuous world behind the hero and the dive: real satellite imagery (Copernicus Sentinel-2, 18.02.2026, graded:
+     media/landing-footage/real/, docs/landing/plan.md §17, §22). Scrolling moves one camera over it, from the coast down onto
+     the campus. Only the active theme's picture is fetched (srcsets wait in data-srcset). -->
+<div class="world" aria-hidden="true">
+  <div class="world-move">
+    <picture class="layer day">
+      <source media="(max-aspect-ratio: 4/5)" sizes="100vw" data-srcset="/welcome/media/hero-day-tall-900.webp 900w, /welcome/media/hero-day-tall-1512.webp 1512w">
+      <img alt="" sizes="100vw" decoding="async" fetchpriority="high" data-srcset="/welcome/media/hero-day-1600.webp 1600w, /welcome/media/hero-day-2688.webp 2688w">
+    </picture>
+    <picture class="layer night">
+      <source media="(max-aspect-ratio: 4/5)" sizes="100vw" data-srcset="/welcome/media/hero-night-tall-900.webp 900w, /welcome/media/hero-night-tall-1512.webp 1512w">
+      <img alt="" sizes="100vw" decoding="async" data-srcset="/welcome/media/hero-night-1600.webp 1600w, /welcome/media/hero-night-2688.webp 2688w">
+    </picture>
+  </div>
+  <div class="world-wash"></div>
+</div>
+<script>
+  (function () {
+    var theme = document.documentElement.dataset.theme;
+    document.querySelectorAll('.world .layer.' + (theme === 'dark' ? 'night' : 'day') + ' [data-srcset]').forEach(function (el) {
+      el.srcset = el.dataset.srcset; el.removeAttribute('data-srcset');
+    });
+  })();
+</script>
+<noscript><style>.world .layer.day { opacity: 1; background: center / cover url(/welcome/media/hero-day-1600.webp); }</style></noscript>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <h1 id="heroTitle"><span class="ln"><span>הסמסטר שלך</span></span><span class="ln l2"><span>בצורה נוחה יותר</span></span></h1>
+      <p class="lede">המערכת, ההגשות, המבחנים והחומרים מ־Moodle, במקום אחד ובעברית, מסודרים לפי מה שקורה עכשיו.</p>
+      <div class="ctas">
+        <a class="pill lg" href="/">כניסה עם חשבון TAU <span class="arr" aria-hidden="true">←</span></a>
+        <a class="link" href="#next">לראות דמו <span class="arr" aria-hidden="true">↖</span></a>
+      </div>
+    </div>
+    <p class="coords"><b aria-hidden="true">32.1133°N 34.8044°E</b><span aria-hidden="true">TEL AVIV · SEM. A 2026–27</span><br><span class="credit">Contains modified Copernicus Sentinel data 2026 · 18.02</span></p>
+    <a class="scroll-cue" href="#next"><span>גוללים</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- The dive (docs/landing/plan.md §11, §17): the camera comes down over the real city; the week appears as a ring
+       centred on the real campus; then the app rises. Pinned with position: sticky; welcome.js drives it from the scroll. -->
+  <section class="dive" id="next" aria-labelledby="diveTitle">
+    <div class="dive-stage">
+      <div class="dive-copy">
+        <p class="tag"><span class="n">01</span>השבוע שלך</p>
+        <h2 id="diveTitle">כל השבוע,<br>במבט אחד.</h2>
+        <p class="body">המערכת נבנית לבד מ־Moodle: הרצאות, תרגולים, החדר ומי מלמד. וכשמשהו זז ברגע האחרון, רואים את זה כאן קודם.</p>
+        <ul class="chips" aria-label="בשבוע הזה">
+          <li>מסונכרן מ־Moodle</li><li><span class="num">6</span> שיעורים</li><li>שינוי <span class="num">1</span></li>
+        </ul>
+      </div>
+      <svg class="ring" id="ring" viewBox="-380 -380 760 760" role="img" aria-labelledby="ringDesc"><desc id="ringDesc">השבוע של סטודנט לדוגמה סביב הקמפוס: שישה שיעורים מיום ראשון עד חמישי, ותרגול אחד שזז משעה 10:00 ל־12:00.</desc></svg>
+      <!-- The device: the app (real screens, demo data) rises at the end of the dive, then plays the four chapters. -->
+      <figure class="device" aria-hidden="true">
+        <div class="chrome"><i></i><i></i><i></i></div>
+        <div class="screen"><div class="cam"></div><svg class="cursor" width="22" height="26" viewBox="0 0 22 26"><path d="M2 2v19.5l5.2-4.6 3.4 7.4 3.3-1.5-3.4-7.3 7-.2z" fill="#15171C" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i class="pulse"></i></div>
+      </figure>
+
+      <div class="chapters" id="chapters" role="region" aria-labelledby="chTitle">
+        <p class="tag"><span class="n">02</span>מה יש בפנים</p>
+        <h2 id="chTitle">ארבעה דברים<br>שכבר לא מחפשים.</h2>
+        <ol class="ch-list">
+          <li><span class="ch-line"><i></i></span><span class="n">02</span><h3>היום והשבוע</h3><div class="body"><p>השיעור הבא, החדר והזמן שנשאר, והמערכת של כל השבוע. שינוי של הרגע האחרון מופיע מיד.</p></div></li>
+          <li><span class="ch-line"><i></i></span><span class="n">03</span><h3>הגשות ומבחנים</h3><div class="body"><p>כל ההגשות מכל הקורסים ברשימה אחת לפי מועד, וכל מבחן עם הזמן שנשאר והחזרה שתכננת.</p></div></li>
+          <li><span class="ch-line"><i></i></span><span class="n">04</span><h3>חדרי לימוד</h3><div class="body"><p>הזמנת חדר בספרייה, גם אוטומטית ברגע שההזמנה נפתחת, ושיתוף עם חברים כדי שלא תזמינו פעמיים.</p></div></li>
+          <li><span class="ch-line"><i></i></span><span class="n">05</span><h3>חומרים, הקלטות וזום</h3><div class="body"><p>הקבצים של כל קורס לפי שבועות, הורדה של הכול בבת אחת, ההקלטות וקישורי הזום של הקורס.</p></div></li>
+        </ol>
+        <div class="ch-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · And also: three editorial rows, not cards -->
+  <section class="more reveal" id="more" aria-labelledby="moreTitle">
+    <div class="sec-head"><p class="tag"><span class="n">06</span>וגם</p>
+    <h2 id="moreTitle" class="sec-title">עוד בפנים:</h2></div>
+    <ul class="rows">
+      <li><span class="idx">06.1</span><h3>חברתי</h3><p>צ׳אט עם כל מי שבאפליקציה, שיחות פרטיות וסיכומים שסטודנטים משתפים בקורס.</p><span class="hint">צ׳אט · סיכומים</span></li>
+      <li><span class="idx">06.2</span><h3>Claude מכיר את הסמסטר שלך</h3><p>מחברים את Claude בקישור אישי, ושואלים אותו מה להגיש השבוע או מבקשים שיוסיף שיעור למערכת.</p><span class="hint">קישור אישי</span></li>
+      <li><span class="idx">06.3</span><h3>אפליקציה ל־Mac</h3><p>חלון משלה, תפריט צד וקיצורי מקלדת. ובאייפון מוסיפים את האתר למסך הבית.</p><span class="hint num" dir="ltr">⌘1–⌘8</span></li>
+    </ul>
+  </section>
+
+  <!-- 07 · How sign-in works: trust before the button -->
+  <section class="trust reveal" id="trust" aria-labelledby="trustTitle">
+    <p class="tag"><span class="n">07</span>איך מתחברים</p>
+    <h2 id="trustTitle" class="sec-title">הסיסמה שלך<br>לא מגיעה אלינו.</h2>
+    <svg class="flow" viewBox="0 0 900 120" role="img" aria-labelledby="flowDesc"><desc id="flowDesc">שלושה שלבים: את או אתה נכנסים לאתר של האוניברסיטה, האוניברסיטה נותנת מפתח גישה, ו־Moodle+ מקבל רק את המפתח.</desc>
+      <path class="fl-line" d="M780 60 H520 M380 60 H120" pathLength="1"/>
+      <g class="fl-node" transform="translate(850 60)"><circle r="44"/><text y="6">את/ה</text></g>
+      <g class="fl-node" transform="translate(450 60)"><circle r="56"/><text y="-2">TAU</text><text y="18" class="sm">Moodle</text></g>
+      <g class="fl-node acc" transform="translate(50 60)"><circle r="44"/><text y="6" direction="ltr">Moodle+</text></g>
+    </svg>
+    <ol class="steps3">
+      <li><span class="idx">01</span>נכנסים לאתר של האוניברסיטה, עם השם והסיסמה הרגילים.</li>
+      <li><span class="idx">02</span>האוניברסיטה נותנת מפתח גישה לאפליקציות, כמו לאפליקציה הרשמית של Moodle.</li>
+      <li><span class="idx">03</span>Moodle+ מקבל רק את המפתח. הסיסמה לא עוברת דרכנו ולא נשמרת אצלנו.</li>
+    </ol>
+    <ul class="facts">
+      <li>כל אחד נכנס עם החשבון שלו ורואה רק את הנתונים שלו.</li>
+      <li>לא אתר רשמי של אוניברסיטת תל אביב, ולא קשור אליה.</li>
+    </ul>
+  </section>
+
+  <!-- 08 · Questions -->
+  <section class="faq reveal" id="faq" aria-labelledby="faqTitle">
+    <div class="sec-head"><p class="tag"><span class="n">08</span>שאלות</p>
+    <h2 id="faqTitle" class="sec-title">לפני שנכנסים.</h2></div>
+    <div class="qa">
+      <details><summary><span>מה Moodle+ רואה?</span><span class="cat">נתונים</span></summary><p>את מה שהחשבון שלך ב־Moodle רואה: קורסים, מטלות, הודעות וחומרים. את הסיסמה לא.</p></details>
+      <details><summary><span>זה עולה כסף?</span><span class="cat">מחיר</span></summary><p>לא.</p></details>
+      <details><summary><span>זה של האוניברסיטה?</span><span class="cat">רשמי</span></summary><p>לא. Moodle+ הוא פרויקט עצמאי, ואינו קשור לאוניברסיטת תל אביב.</p></details>
+      <details><summary><span>יש אפליקציה?</span><span class="cat">מכשירים</span></summary><p>באייפון מוסיפים את האתר למסך הבית, ויש אפליקציה ל־Mac.</p></details>
+      <details><summary><span>מה קורה כשמתנתקים?</span><span class="cat">חשבון</span></summary><p>החשבון נסגר במכשיר הזה. הנתונים שלך נשמרים בנפרד ולא נמחקים.</p></details>
+    </div>
+  </section>
+
+  <!-- 09 · Closing -->
+  <section class="closing reveal" aria-labelledby="closeTitle">
+    <h2 id="closeTitle">השבוע הבא כבר מסודר<span class="dot">.</span></h2>
+    <div class="ctas">
+      <a class="pill lg" href="/">כניסה עם חשבון TAU <span class="arr" aria-hidden="true">←</span></a>
+      <a class="link" href="#next">לראות דמו <span class="arr" aria-hidden="true">↖</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="/welcome/"><img src="/logo.svg" alt="" width="24" height="24"><bdi>Moodle+</bdi></a>
+  <p>לא אתר רשמי של אוניברסיטת תל אביב.</p>
+  <p class="credit" dir="ltr">Satellite imagery: contains modified Copernicus Sentinel data 2026 (18.02.2026).</p>
+  <nav aria-label="תחתון"><a href="/">כניסה</a><a href="#trust">איך מתחברים</a><a href="#faq">שאלות</a></nav>
+</footer>
+
+<script src="/welcome/welcome.js" defer></script>
+</body>
+</html>

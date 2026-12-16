@@ -1,0 +1,9 @@
+/data/
+/test/
+/docs/
+/server.js
+.env*
+/variants/
+/mac/
+/media/
+/scripts/

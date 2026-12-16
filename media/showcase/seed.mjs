@@ -1,0 +1,14 @@
+const B = 'http://127.0.0.1:4150';
+const call = async (m, p, b) => { const r = await fetch(B + p, { method: m, headers: { 'x-mo': '1', 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : undefined }); if (!r.ok) throw new Error(p + ' ' + r.status + ' ' + await r.text()); return r.json(); };
+const at = (iso) => Date.parse(iso);
+await call('POST', '/api/connect', { demo: true });
+await call('PUT', '/api/settings', { timeZone: 'Asia/Jerusalem' });
+const st = await call('GET', '/api/state');
+const cid = (re) => st.courses.find((c) => re.test(c.fullname))?.id ?? null;
+console.log(st.courses.map((c) => c.id + ' ' + c.fullname).join('\n'));
+await call('POST', '/api/exams', { title: 'מבחן אמצע · מעגלים', courseId: cid(/מעגלים/), date: at('2026-11-19T09:00:00+02:00'), durationMin: 180, prepHours: 10, location: 'בניין וולפסון 206' });
+await call('POST', '/api/exams', { title: 'בוחן · הסתברות', courseId: cid(/הסתברות/), date: at('2026-11-25T14:00:00+02:00'), durationMin: 120, prepHours: 6, location: 'כיתות הנדסה 011' });
+await call('POST', '/api/dayPlans', { title: 'קפה עם דנה', start: at('2026-11-08T14:00:00+02:00'), end: at('2026-11-08T14:30:00+02:00'), courseId: null });
+await call('POST', '/api/dayPlans', { title: 'חדר כושר', start: at('2026-11-10T19:00:00+02:00'), end: at('2026-11-10T20:00:00+02:00'), courseId: null });
+const s2 = await call('GET', '/api/state');
+console.log('exams', s2.user.exams.length, 'sessions', s2.plan.sessions.length, 'tasks', s2.tasks.length);

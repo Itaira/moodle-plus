@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 5 stills</title>
+<!-- Round 5 direction stills (2026-12-16). ?d=a|b|c&dev=mac|phone. Demo data (נועם ישראלי), Tue 15 Dec, 20:01, light.
+     Not app code: a look to choose from. Rendered by render.mjs. -->
+<style>
+:root {
+  --page: #F4F5F7; --tile: #FFFFFF; --tile-2: #EEF0F3; --ink: #15171C; --ink-2: #5A606C; --ink-3: #9AA0AA;
+  --hair: rgb(20 22 27 / .07); --hair-2: rgb(20 22 27 / .13);
+  --acc: #5A55C4; --acc-ink: #3D45A8; --acc-soft: rgb(90 85 196 / .10);
+  --c0: #23276A; --c1: #3D45A8; --c2: #5A55C4; --c3: #8B63CF;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans Hebrew", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --k-c: #4F79B0; --k-r: #C0574F; --k-p: #4E8C62;   /* course colours: מעגלים, מרוכבות, הסתברות */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: var(--font); color: var(--ink); background: var(--page); -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1; overflow: hidden; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.num { font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; background: var(--k); }
+bdi { unicode-bidi: isolate; }
+
+/* ---------- shared Mac shell: the sidebar keeps its tabs and order ---------- */
+.mac { display: grid; grid-template-columns: 224px 1fr; height: 100vh; }
+.side { grid-column: 1; grid-row: 1; background: rgb(250 250 252 / .9); border-inline-start: 1px solid var(--hair);
+  display: flex; flex-direction: column; padding: 40px 12px 14px; }
+.brand { display: flex; align-items: center; gap: 9px; padding: 0 10px 18px; font-weight: 700; font-size: 16px; }
+.brand img { width: 26px; height: 26px; border-radius: 7px; box-shadow: 0 0 0 1px var(--hair); }
+.nav a { display: flex; align-items: center; gap: 11px; height: 34px; padding: 0 10px; border-radius: 9px; color: var(--ink);
+  text-decoration: none; font-size: 14px; }
+.nav a svg { color: var(--ink-2); }
+.nav a.on { background: var(--acc-soft); color: var(--acc-ink); font-weight: 600; }
+.nav a.on svg { color: var(--acc); }
+.nav .badge { margin-inline-start: auto; font-size: 11.5px; color: var(--ink-2); }
+.nav .new { margin-inline-start: auto; width: 6px; height: 6px; border-radius: 50%; background: #C0574F; }
+.side-foot { margin-top: auto; border-top: 1px solid var(--hair); padding-top: 10px; }
+.me { display: flex; align-items: center; gap: 10px; padding: 6px 10px; font-size: 13.5px; }
+.ava { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #4C6FF0, #9A5BD8); color: #fff;
+  font-size: 11px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.main { grid-column: 2; grid-row: 1; overflow: hidden; position: relative; }
+.kbd { font: 500 11px var(--font); color: var(--ink-3); border: 1px solid var(--hair-2); border-radius: 5px; padding: 1px 5px; }
+
+/* ---------- shared phone shell: the five tabs stay ---------- */
+.phone { height: 100vh; position: relative; overflow: hidden; }
+.status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0; font: 600 15px var(--font); direction: ltr; }
+.status .bars { display: flex; gap: 5px; align-items: center; }
+.status .bars i { display: block; width: 17px; height: 11px; border-radius: 3px; border: 1.5px solid var(--ink); }
+.tabbar { position: absolute; inset-inline: 0; bottom: 0; height: 84px; padding: 8px 8px 26px; display: grid; grid-template-columns: repeat(5, 1fr);
+  background: rgb(255 255 255 / .86); backdrop-filter: blur(20px); border-top: 1px solid var(--hair); }
+.tabbar a { display: grid; justify-items: center; gap: 3px; font-size: 10.5px; color: var(--ink-2); text-decoration: none; }
+.tabbar a svg { width: 23px; height: 23px; }
+.tabbar a.on { color: var(--acc); font-weight: 600; }
+
+/* ============================ A · גאות (Tide) ============================ */
+.A .main, .A.phone { background:
+  linear-gradient(180deg, #DCDAF3 0, #E8E7F6 170px, var(--page) 420px); }
+.A .sky-time { font: 500 12px var(--font); color: var(--c1); letter-spacing: .01em; display: flex; align-items: center; gap: 7px; }
+.A .sky-time i { width: 7px; height: 7px; border-radius: 50%; background: var(--c1); box-shadow: 0 0 0 4px rgb(61 69 168 / .14); }
+.A .lead { font-weight: 700; letter-spacing: -.02em; line-height: 1.14; color: var(--c0); }
+.A .lead em { font-style: normal; color: var(--c2); }
+.A .sub { color: var(--ink-2); }
+.A .chart { background: rgb(255 255 255 / .72); border: 1px solid rgb(255 255 255 / .9); box-shadow: 0 10px 30px -22px rgb(35 39 106 / .45); border-radius: 22px; position: relative; overflow: hidden; }
+.A .chart svg { display: block; width: 100%; }
+.A .chart-h { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 20px 0; }
+.A .chart-h b { font-size: 14px; }
+.A .chart-h span { font-size: 12px; color: var(--ink-2); }
+.A .card { background: var(--tile); border-radius: 18px; box-shadow: 0 1px 2px rgb(20 22 27 / .04), 0 8px 22px -18px rgb(20 22 27 / .2); }
+.A .card-h { display: flex; justify-content: space-between; align-items: baseline; padding: 15px 18px 6px; }
+.A .card-h b { font-size: 14.5px; } .A .card-h span { font-size: 12.5px; color: var(--ink-2); }
+.A .row { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; padding: 10px 18px; }
+.A .row + .row { border-top: 1px solid var(--hair); }
+.A .days { text-align: center; line-height: 1; }
+.A .days b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.A .days small { font-size: 10.5px; color: var(--ink-2); }
+.A .t { font-size: 14px; font-weight: 600; }
+.A .m { font-size: 12.5px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.A .chip { font-size: 12px; color: var(--ink-2); background: var(--tile-2); border-radius: 999px; padding: 4px 10px; }
+.A .offer { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: rgb(255 255 255 / .6); border: 1px dashed rgb(90 85 196 / .35); }
+.A .btn { background: var(--c1); color: #fff; font: 600 13px var(--font); border: 0; border-radius: 999px; padding: 8px 14px; }
+.A .ghost { background: transparent; color: var(--c1); box-shadow: inset 0 0 0 1px rgb(61 69 168 / .3); }
+
+/* ============================ B · שולחן שקט (Quiet desk) ============================ */
+.B .main, .B.phone { background: #FBFBFC; }
+.B .tb { display: flex; align-items: center; gap: 10px; }
+.B .search { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 9px; background: var(--tile-2); color: var(--ink-3); font-size: 13px; }
+.B h1 { font-size: 30px; font-weight: 700; letter-spacing: -.025em; }
+.B .date { color: var(--ink-2); font-size: 14px; }
+.B .brief { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+.B .brief b { color: var(--ink); font-weight: 600; }
+.B .sec { margin-top: 26px; }
+.B .sec-h { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); padding-bottom: 8px; border-bottom: 1px solid var(--hair-2); }
+.B .sec-h .n { color: var(--ink-3); font-weight: 500; }
+.B .sec-h a { margin-inline-start: auto; color: var(--ink-3); font-weight: 500; text-decoration: none; }
+.B .li { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid var(--hair); }
+.B .li.sel { background: var(--acc-soft); border-radius: 10px; border-color: transparent; margin: 0 -8px; padding-inline: 12px; }
+.B .ck { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.B .t { font-size: 14.5px; font-weight: 500; }
+.B .m { font-size: 12.5px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.B .due { font-size: 13px; color: var(--ink-2); text-align: end; white-space: nowrap; }
+.B .due b { display: block; color: var(--ink); font-weight: 600; font-size: 13.5px; }
+.B .due.hot b { color: #B4472F; }
+.B .now { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 14px; background: var(--tile); box-shadow: 0 0 0 1px var(--hair), 0 6px 18px -14px rgb(20 22 27 / .25); }
+.B .now .big { font-size: 30px; font-weight: 650; letter-spacing: -.03em; line-height: 1; }
+.B .now .lbl { font-size: 11.5px; color: var(--ink-2); margin-bottom: 5px; }
+.B .free { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid var(--hair); font-size: 14px; }
+.B .free .bar { width: 3px; align-self: stretch; border-radius: 2px; background: repeating-linear-gradient(180deg, var(--acc) 0 4px, transparent 4px 7px); }
+.B .link { color: var(--acc); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.B .insp { border-inline-start: 1px solid var(--hair); background: var(--tile); padding: 22px 22px; }
+.B .insp .k { font-size: 12px; color: var(--ink-2); }
+.B .insp h2 { font-size: 20px; letter-spacing: -.015em; margin: 6px 0 4px; line-height: 1.25; }
+.B .facts { margin-top: 16px; display: grid; gap: 0; }
+.B .facts div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 13.5px; }
+.B .facts span:first-child { color: var(--ink-2); }
+.B .pbtn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 38px; border-radius: 10px; background: var(--ink); color: #fff; font: 600 13.5px var(--font); border: 0; width: 100%; }
+.B .sbtn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 38px; border-radius: 10px; background: var(--tile-2); color: var(--ink); font: 600 13.5px var(--font); border: 0; width: 100%; }
+.B .file { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--hair-2); font-size: 13px; margin-top: 8px; }
+.B .file i { font-style: normal; font: 700 10px var(--font); color: #fff; background: #C0574F; border-radius: 4px; padding: 3px 4px; }
+
+/* ============================ C · ציר אחד (One spine) ============================ */
+.C .main, .C.phone { background: var(--page); }
+.C .seg { display: inline-flex; background: var(--tile-2); border-radius: 10px; padding: 3px; font-size: 13px; }
+.C .seg span { padding: 5px 13px; border-radius: 8px; color: var(--ink-2); }
+.C .seg span.on { background: var(--tile); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgb(20 22 27 / .12); }
+.C .filters { display: flex; gap: 6px; }
+.C .filters span { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--hair-2); color: var(--ink-2); display: flex; gap: 6px; align-items: center; }
+.C .filters span.on { background: var(--ink); color: #fff; box-shadow: none; }
+.C .spine { position: relative; }
+.C .spine::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 70px; width: 2px; background: var(--hair-2); border-radius: 1px; }
+.C .dayh { position: relative; display: flex; align-items: baseline; gap: 10px; padding: 18px 0 8px 0; padding-inline-start: 92px; font-size: 13px; font-weight: 700; }
+.C .dayh span { font-weight: 500; color: var(--ink-2); }
+.C .it { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 36px; align-items: center; padding: 5px 0; }
+.C .it .tm { text-align: end; font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.C .it::after { content: ""; position: absolute; inset-inline-start: 66px; width: 10px; height: 10px; border-radius: 50%; background: var(--tile); box-shadow: inset 0 0 0 2.5px var(--k, var(--ink-3)); top: 50%; translate: 0 -50%; }
+.C .it.past { opacity: .45; }
+.C .box { background: var(--tile); border-radius: 13px; padding: 10px 14px; box-shadow: 0 0 0 1px var(--hair), 0 4px 14px -12px rgb(20 22 27 / .3);
+  border-inline-start: 3px solid var(--k, var(--ink-3)); display: flex; align-items: center; gap: 12px; }
+.C .box .t { font-size: 14px; font-weight: 600; }
+.C .box .m { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+.C .box .tag { margin-inline-start: auto; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+.C .tag.hw { background: #FBEDEA; color: #A8432B; } .C .tag.ex { background: #ECEBFA; color: var(--c1); } .C .tag.cl { background: var(--tile-2); color: var(--ink-2); }
+.C .nowline { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 36px; align-items: center; padding: 10px 0; }
+.C .nowline .tm { text-align: end; font-size: 13px; font-weight: 700; color: var(--acc); }
+.C .nowline::after { content: ""; position: absolute; inset-inline-start: 63px; width: 16px; height: 16px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 5px rgb(90 85 196 / .18); top: 50%; translate: 0 -50%; }
+.C .freebox { border-radius: 13px; padding: 10px 14px; background: rgb(90 85 196 / .07); box-shadow: inset 0 0 0 1px rgb(90 85 196 / .25); display: flex; align-items: center; gap: 12px; font-size: 13.5px; }
+.C .freebox b { color: var(--acc-ink); }
+.C .mini { background: var(--tile); border-radius: 16px; box-shadow: 0 0 0 1px var(--hair); padding: 14px 16px; }
+.C .mini h3 { font-size: 13px; margin-bottom: 10px; }
+.C .wk { display: grid; grid-template-columns: 26px 1fr 20px; align-items: center; gap: 8px; font-size: 12.5px; padding: 5px 0; color: var(--ink-2); }
+.C .wk.on { color: var(--ink); font-weight: 700; }
+.C .wk .track { height: 8px; border-radius: 4px; background: var(--tile-2); position: relative; overflow: hidden; display: flex; gap: 2px; }
+.C .wk .track i { display: block; height: 100%; border-radius: 3px; }
+.C .flag { width: 8px; height: 8px; border-radius: 2px; background: #C0574F; transform: rotate(45deg); justify-self: center; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const D = (q.get('d') || 'a').toUpperCase();
+const MAC = (q.get('dev') || 'mac') === 'mac';
+const I = {
+  today: '<path d="M7 4v16"/><path d="M11 8h7M11 12h5"/>',
+  week: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M9 10v10M15 10v10"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+  check: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  flag: '<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
+  cap: '<path d="m3 9 9-4 9 4-9 4-9-4Z"/><path d="M7 11v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  play: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5v-5Z"/>',
+  chat: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h9A2.5 2.5 0 0 1 18 6.5v6a2.5 2.5 0 0 1-2.5 2.5H10l-4 3v-3h0A2 2 0 0 1 4 13V6.5Z"/>',
+  news: '<rect x="4" y="4" width="13" height="16" rx="2"/><path d="M17 8h3v10a2 2 0 0 1-2 2M7.5 8h6M7.5 12h6M7.5 16h4"/>',
+  gear: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  file: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5Z"/><path d="M14 3.5V8h4"/>',
+  door: '<path d="M5 20V5a1 1 0 0 1 1-1h8v16M14 4l5 1.5V20M3 20h18"/>',
+  chev: '<path d="m14 6-6 6 6 6"/>',
+  up: '<path d="M7 17 17 7M9 7h8v8"/>',
+};
+const ic = (n, s) => `<svg class="i" viewBox="0 0 24 24"${s ? ` style="width:${s}px;height:${s}px"` : ''}>${I[n]}</svg>`;
+
+// demo data (same as the demo semester in the screenshots)
+const HW = [
+  { d: 2, t: 'תרגיל בית 3: התמרת לפלס', c: 'מעגלים', k: '--k-c', when: 'יום חמישי · 23:59' },
+  { d: 3, t: 'בחירת שותף לפרויקט', c: 'מרוכבות', k: '--k-r', when: 'יום שישי · 18:00' },
+  { d: 4, t: 'בוחן שבועי 5', c: 'הסתברות', k: '--k-p', when: 'שבת · 23:59' },
+  { d: 5, t: 'תרגיל בית 2: משפט קושי', c: 'מרוכבות', k: '--k-r', when: 'יום ראשון · 23:59' },
+];
+const kv = (k) => `style="--k:var(${k})"`;
+
+function sidebar(onIdx = 0) {
+  const rows = [['today','היום'],['week','שבוע'],['cal','מערכת שעות'],['check','שיעורי בית'],['flag','מבחנים'],['cap','קורסים'],
+    ['bell','הודעות','<span class="badge num">8</span>'],['play','שרת הוידאו'],['chat','צ׳אט'],['news','חדשות','<span class="new"></span>']];
+  return `<aside class="side"><div class="brand"><img src="../../public/icon-192.png" alt=""><bdi dir="ltr">Moodle+</bdi></div>
+    <nav class="nav">${rows.map((r, i) => `<a class="${i === onIdx ? 'on' : ''}">${ic(r[0])}${r[1]}${r[2] || ''}</a>`).join('')}</nav>
+    <div class="side-foot"><div class="me"><span class="ava">ני</span>נועם ישראלי</div>
+    <div class="nav"><a>${ic('gear')}הגדרות</a></div></div></aside>`;
+}
+function tabbar() {
+  const t = [['today','היום'],['cal','מערכת'],['check','שיעורי בית'],['chat','צ׳אט'],['cap','קורסים']];
+  return `<nav class="tabbar">${t.map((r, i) => `<a class="${i ? '' : 'on'}">${ic(r[0])}${r[1]}</a>`).join('')}</nav>`;
+}
+const status = () => `<div class="status"><span>20:01</span><span class="bars"><i></i></span></div>`;
+
+/* ---------- A · Tide: one sentence for the moment + the week as a live chart ---------- */
+function tideChart(w, h, big) {
+  // each day a column of its real class hours (course colours); past days faded; today banded with "now";
+  // deadlines as markers above their day. Sunday on the right (RTL).
+  const days = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'], dates = [13,14,15,16,17,18,19];
+  const load = [[['--k-r',2],['--k-c',1.5]], [['--k-p',2]], [['--k-p',2],['--k-c',1]], [['--k-r',1]], [['--k-c',1.5],['--k-p',1]], [], []];
+  const dl = { 4: [['--k-c','תרגיל 3 · 23:59']], 5: [['--k-r','שותף · 18:00']], 6: [['--k-p','בוחן 5 · 23:59']] };
+  const padX = big ? 30 : 14, top = big ? 74 : 58, bot = h - (big ? 42 : 36), step = (w - 2 * padX) / 7, perH = (bot - top) / 4.5;
+  const cx = (i) => w - padX - step * (i + .5), colW = Math.min(step * .42, 64), gap = 3;
+  let out = '';
+  out += `<rect x="${cx(2) - step / 2 + 3}" y="${top - (big ? 52 : 40)}" width="${step - 6}" height="${bot - top + (big ? 52 : 40) + 30}" rx="14" fill="#5A55C4" fill-opacity=".07"/>`;
+  [1,2,3,4].forEach(v => out += `<line x1="${padX}" x2="${w - padX}" y1="${bot - v * perH}" y2="${bot - v * perH}" stroke="rgb(20 22 27 / .05)"/>`);
+  load.forEach((segs, i) => {
+    let y = bot; const past = i < 2;
+    if (!segs.length) out += `<rect x="${cx(i) - colW / 2}" y="${bot - 3}" width="${colW}" height="3" rx="1.5" fill="rgb(20 22 27 / .1)"/>`;
+    segs.forEach(([k, hrs]) => { const hh = hrs * perH - gap; y -= hh;
+      out += `<rect x="${cx(i) - colW / 2}" y="${y}" width="${colW}" height="${hh}" rx="${big ? 8 : 6}" fill="var(${k})" fill-opacity="${past ? .28 : .78}"/>`; y -= gap; });
+    if (i === 2) { // today: the free 58 minutes offered as a ghost block on top
+      const hh = .97 * perH - gap; y -= hh;
+      out += `<rect x="${cx(i) - colW / 2}" y="${y}" width="${colW}" height="${hh}" rx="${big ? 8 : 6}" fill="none" stroke="#5A55C4" stroke-width="1.6" stroke-dasharray="4 3.5"/>`;
+      if (big) out += `<text x="${cx(i)}" y="${y + hh / 2 + 4}" text-anchor="middle" font-size="${big ? 12 : 10}" font-weight="700" fill="#3D45A8">+58׳</text>`;
+    }
+    (dl[i] || []).forEach(([k, label]) => {
+      const py = top - (big ? 30 : 22);
+      out += `<line x1="${cx(i)}" x2="${cx(i)}" y1="${py + 8}" y2="${bot}" stroke="var(${k})" stroke-width="1.2" stroke-dasharray="2 3" opacity=".7"/>`;
+      if (big) out += `<rect x="${cx(i) - 56}" y="${py - 12}" width="112" height="24" rx="12" fill="#fff" stroke="var(${k})" stroke-opacity=".45"/><text x="${cx(i)}" y="${py + 4}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(${k})">${label}</text>`;
+      else out += `<rect x="${cx(i) - 6}" y="${py - 6}" width="12" height="12" rx="2.5" transform="rotate(45 ${cx(i)} ${py})" fill="var(${k})"/>`;
+    });
+    out += `<text x="${cx(i)}" y="${h - (big ? 16 : 13)}" text-anchor="middle" font-size="${big ? 12.5 : 11}" fill="${i === 2 ? '#3D45A8' : (i < 2 ? '#9AA0AA' : '#5A606C')}" font-weight="${i === 2 ? 700 : 500}">${days[i]} ${dates[i]}</text>`;
+  });
+  out += `<text x="${cx(2)}" y="${top - (big ? 34 : 26)}" text-anchor="middle" font-size="${big ? 12 : 10.5}" font-weight="700" fill="#3D45A8">עכשיו</text>`;
+  return `<svg viewBox="0 0 ${w} ${h}" height="${h}">${out}</svg>`;
+}
+function A() {
+  const hwRows = (n) => HW.slice(0, n).map(h => `<div class="row"><div class="days"><b class="num">${h.d}</b><small>ימים</small></div>
+    <div><div class="t">${h.t}</div><div class="m"><span class="dot" ${kv(h.k)}></span>${h.c} · ${h.when}</div></div><span class="chip">לא הוגש</span></div>`).join('');
+  if (MAC) return `<div class="mac A">${sidebar()}<main class="main" style="padding:44px 40px 0">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="sky-time"><i></i>יום שלישי, 15 בדצמבר · ערב</div>
+      <div style="display:flex;gap:8px"><button class="btn ghost">+ משימה</button><button class="btn ghost">+ חדר לימוד</button></div></div>
+    <h1 class="lead" style="font-size:40px;margin-top:16px;max-width:760px">ערב טוב, נועם. <em>4 הגשות</em> השבוע,<br>הקרובה ביום חמישי.</h1>
+    <p class="sub" style="font-size:15px;margin-top:10px">אין עוד שיעורים היום. מחר ב־10:00 מרוכבות: תרגול, כיתות הנדסה 103.</p>
+    <div class="chart" style="margin-top:22px"><div class="chart-h"><b>השבוע שלך</b><span>שעות שיעור בכל יום · הגשות מסומנות מעל היום</span></div>${tideChart(1016, 214, true)}</div>
+    <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px">
+      <div class="card"><div class="card-h"><b>להגשה</b><span>4 השבוע</span></div>${hwRows(3)}</div>
+      <div style="display:grid;gap:14px;align-content:start">
+        <div class="offer"><div style="flex:1"><div style="font-weight:700;color:var(--c1);font-size:14px">58 דק׳ פנויות הערב</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">להתחיל את תרגיל בית 3?</div></div><button class="btn">לתכנן</button></div>
+        <div class="card"><div class="card-h"><b>מבחן הבא</b><span>בעוד 9 ימים</span></div><div class="row" style="grid-template-columns:1fr auto"><div><div class="t">מבחן אמצע · מעגלים</div><div class="m">יום שישי 25.12 · 09:00 · וולפסון 206</div></div><span class="chip">הכנה 0/10 ש׳</span></div></div>
+      </div></div></main></div>`;
+  return `<div class="phone A">${status()}<div style="padding:8px 20px 0">
+    <div class="sky-time"><i></i>יום שלישי, 15 בדצמבר · ערב</div>
+    <h1 class="lead" style="font-size:29px;margin-top:12px">ערב טוב, נועם.<br><em>4 הגשות</em> השבוע.<br>הקרובה ביום חמישי.</h1>
+    <p class="sub" style="font-size:14px;margin-top:8px">מחר 10:00 · מרוכבות: תרגול, כיתות 103</p>
+    <div class="chart" style="margin-top:16px"><div class="chart-h"><b>השבוע שלך</b><span><span style="display:inline-block;width:8px;height:8px;background:var(--k-c);transform:rotate(45deg);border-radius:2px;margin-inline-end:5px"></span>הגשה</span></div>${tideChart(350, 170, false)}</div>
+    <div class="offer" style="margin-top:12px"><div style="flex:1"><div style="font-weight:700;color:var(--c1);font-size:14px">58 דק׳ פנויות הערב</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">להתחיל את תרגיל בית 3?</div></div><button class="btn">לתכנן</button></div>
+    <div class="card" style="margin-top:12px"><div class="card-h"><b>להגשה</b><span>4 השבוע</span></div>${hwRows(2)}</div>
+    </div>${tabbar()}</div>`;
+}
+
+/* ---------- B · Quiet desk: a written briefing, white, list + inspector ---------- */
+function B() {
+  const li = (h, sel) => `<div class="li${sel ? ' sel' : ''}"><span class="ck"></span><div><div class="t">${h.t}</div><div class="m"><span class="dot" ${kv(h.k)}></span>${h.c}</div></div>
+    <div class="due${h.d <= 2 ? ' hot' : ''}"><b>${h.d === 2 ? 'בעוד יומיים' : `בעוד ${h.d} ימים`}</b>${h.when}</div></div>`;
+  const now = `<div class="now"><div><div class="lbl">הבא</div><div class="big num">10:00</div></div>
+    <div><div style="font-weight:600;font-size:15px">מרוכבות: תרגול</div><div style="font-size:13px;color:var(--ink-2);margin-top:3px">מחר · כיתות הנדסה 103 · שעה</div></div>
+    <span style="font-size:12.5px;color:var(--ink-2)">עוד 14 ש׳</span></div>`;
+  const free = `<div class="free"><span class="bar"></span><div style="flex:1"><b style="font-weight:600">58 דק׳ פנויות עד 21:00</b><div style="font-size:12.5px;color:var(--ink-2);margin-top:2px">זמן טוב לתרגיל בית 3</div></div><span class="link">לתכנן</span></div>`;
+  if (MAC) return `<div class="mac B" style="grid-template-columns:224px 1fr 340px">${sidebar()}
+    <main class="main" style="grid-column:2;padding:40px 44px 0;overflow:hidden">
+      <div class="tb" style="justify-content:space-between"><div><h1>היום</h1><div class="date" style="margin-top:2px">יום שלישי, 15 בדצמבר</div></div>
+        <div class="tb"><div class="search" style="width:240px">${ic('search', 15)}חיפוש בכל האפליקציה<span class="kbd" style="margin-inline-start:auto">⌘K</span></div></div></div>
+      <p class="brief" style="margin-top:18px;max-width:760px">סיימת להיום. <b>4 הגשות</b> עד יום ראשון, הקרובה <b>ביום חמישי</b>. מבחן האמצע במעגלים בעוד 9 ימים.</p>
+      <div style="margin-top:20px">${now}</div>
+      <div class="sec"><div class="sec-h">הערב</div>${free}</div>
+      <div style="display:grid;grid-template-columns:1fr 260px;gap:36px">
+        <div class="sec"><div class="sec-h">להגשה <span class="n">4</span><a>הכל</a></div>${HW.map((h, i) => li(h, i === 0)).join('')}</div>
+        <div>
+          <div class="sec"><div class="sec-h">מבחנים <span class="n">2</span></div>
+            <div class="li" style="grid-template-columns:1fr auto"><div><div class="t">מבחן אמצע · מעגלים</div><div class="m">25.12 · 09:00</div></div><div class="due"><b>9 ימים</b></div></div>
+            <div class="li" style="grid-template-columns:1fr auto"><div><div class="t">בוחן · הסתברות</div><div class="m">1.1 · 14:00</div></div><div class="due"><b>16 ימים</b></div></div></div>
+          <div class="sec"><div class="sec-h">הודעות <span class="n">8 חדשות</span><a>הכל</a></div>
+            <div class="li" style="grid-template-columns:1fr"><div><div class="t" style="font-size:13.5px">תרגול השבוע עובר לזום</div><div class="m"><span class="dot" ${kv('--k-c')}></span>מעגלים · אתמול</div></div></div>
+            <div class="li" style="grid-template-columns:1fr"><div><div class="t" style="font-size:13.5px">פורסם ציון: תרגיל בית 2</div><div class="m"><span class="dot" ${kv('--k-c')}></span>מעגלים · אתמול</div></div></div>
+            <div class="li" style="grid-template-columns:1fr;border:0"><div><div class="t" style="font-size:13.5px">שינוי חדר להרצאה של יום ראשון</div><div class="m"><span class="dot" ${kv('--k-r')}></span>מרוכבות · לפני יומיים</div></div></div></div>
+        </div></div>
+    </main>
+    <aside class="insp" style="grid-column:3;grid-row:1"><div class="k" style="display:flex;align-items:center;gap:6px"><span class="dot" ${kv('--k-c')}></span>מעגלים · שיעורי בית</div>
+      <h2>תרגיל בית 3: התמרת לפלס</h2><div style="font-size:13px;color:#B4472F;font-weight:600">בעוד יומיים · יום חמישי 23:59</div>
+      <div class="facts"><div><span>מצב</span><span>לא הוגש</span></div><div><span>זמן משוער</span><span>3 שעות</span></div><div><span>מתוכנן</span><span>עוד לא</span></div></div>
+      <div class="file"><i>PDF</i>hw3_laplace.pdf<span style="margin-inline-start:auto;color:var(--ink-3)">212 KB</span></div>
+      <div style="display:grid;gap:8px;margin-top:18px"><button class="pbtn">הגשה מכאן</button><button class="sbtn">לתכנן ב־58 הדק׳ הפנויות</button></div>
+    </aside></div>`;
+  return `<div class="phone B">${status()}<div style="padding:6px 20px 0">
+    <div class="tb" style="justify-content:space-between"><h1>היום</h1><div class="tb" style="gap:6px;color:var(--ink-2)">${ic('search', 21)}<span style="width:8px"></span>${ic('bell', 21)}<span class="ava" style="width:28px;height:28px;margin-inline-start:6px">ני</span></div></div>
+    <div class="date">יום שלישי, 15 בדצמבר</div>
+    <p class="brief" style="margin-top:12px">סיימת להיום. <b>4 הגשות</b> עד יום ראשון, הקרובה <b>ביום חמישי</b>.</p>
+    <div style="margin-top:14px">${now.replace('<span style="font-size:12.5px;color:var(--ink-2)">עוד 14 ש׳</span>', '')}</div>
+    <div class="sec" style="margin-top:20px"><div class="sec-h">הערב</div>${free}</div>
+    <div class="sec" style="margin-top:20px"><div class="sec-h">להגשה <span class="n">4</span><a>הכל</a></div>${HW.slice(0, 3).map(h => li(h)).join('')}</div>
+    <div class="sec" style="margin-top:20px"><div class="sec-h">מבחנים <span class="n">2</span></div>
+      <div class="li" style="grid-template-columns:1fr auto"><div><div class="t">מבחן אמצע · מעגלים</div><div class="m">25.12 · 09:00</div></div><div class="due"><b>9 ימים</b></div></div></div>
+    </div>${tabbar()}</div>`;
+}
+
+/* ---------- C · One spine: past above, now, the future below ---------- */
+function C() {
+  const it = (tm, t, m, k, tag, cls = '', past) => `<div class="it${past ? ' past' : ''}" ${kv(k)}><div class="tm num">${tm}</div>
+    <div class="box"><div><div class="t">${t}</div><div class="m">${m}</div></div>${tag ? `<span class="tag ${cls}">${tag}</span>` : ''}</div></div>`;
+  const spine = (full) => `<div class="spine">
+    <div class="dayh">היום <span>יום שלישי, 15.12</span></div>
+    ${it('10:00', 'הסתברות: הרצאה', 'וולפסון 118 · שעתיים', '--k-p', 'הסתיים', 'cl', 1)}
+    ${it('14:00', 'מעגלים: תרגול', 'כיתות הנדסה 011 · שעה', '--k-c', 'הסתיים', 'cl', 1)}
+    <div class="nowline"><div class="tm num">20:01</div><div class="freebox"><div style="flex:1"><b>58 דק׳ פנויות</b> · להתחיל את תרגיל בית 3?</div><span style="color:var(--acc);font-weight:600">לתכנן</span></div></div>
+    <div class="dayh">מחר <span>יום רביעי, 16.12</span></div>
+    ${it('10:00', 'מרוכבות: תרגול', 'כיתות הנדסה 103 · שעה', '--k-r', 'שיעור', 'cl')}
+    <div class="dayh">יום חמישי <span>17.12</span></div>
+    ${it('23:59', 'תרגיל בית 3: התמרת לפלס', 'מעגלים · לא הוגש', '--k-c', 'הגשה', 'hw')}
+    <div class="dayh">יום שישי <span>18.12</span></div>
+    ${it('18:00', 'בחירת שותף לפרויקט', 'מרוכבות · לא הוגש', '--k-r', 'הגשה', 'hw')}
+    ${full ? `<div class="dayh">שבת <span>19.12</span></div>${it('23:59', 'בוחן שבועי 5', 'הסתברות', '--k-p', 'הגשה', 'hw')}` : ''}
+  </div>`;
+  const filters = `<div class="filters"><span class="on">הכל</span><span>שיעורים</span><span>הגשות</span><span>מבחנים</span><span>הודעות</span></div>`;
+  if (MAC) {
+    const wk = [['א׳', [['--k-r',30],['--k-c',25]], 0], ['ב׳', [['--k-p',40]], 0], ['ג׳', [['--k-p',40],['--k-c',20]], 0, 1], ['ד׳', [['--k-r',20]], 0], ['ה׳', [['--k-c',30],['--k-p',15]], 1], ['ו׳', [], 1], ['ש׳', [], 1]];
+    return `<div class="mac C" style="grid-template-columns:224px 1fr 290px">${sidebar()}
+    <main class="main" style="grid-column:2;padding:40px 40px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><h1 style="font-size:28px;letter-spacing:-.02em">היום</h1><div style="color:var(--ink-2);font-size:14px;margin-top:2px">גוללים למעלה לעבר, למטה להמשך</div></div>
+        <div class="seg"><span>שעה</span><span class="on">יום</span><span>שבוע</span><span>סמסטר</span></div></div>
+      <div style="margin-top:16px">${filters}</div>
+      <div style="max-width:700px;margin-top:4px">${spine(true)}</div></main>
+    <aside style="grid-column:3;grid-row:1;padding:40px 0 0 22px;display:grid;gap:14px;align-content:start">
+      <div class="mini"><h3>השבוע במבט</h3>${wk.map(([n, segs, flag, on]) => `<div class="wk${on ? ' on' : ''}"><span>${n}</span><span class="track">${segs.map(([k, p]) => `<i style="width:${p}%;background:var(${k})"></i>`).join('')}</span>${flag ? '<span class="flag"></span>' : '<span></span>'}</div>`).join('')}
+        <div style="font-size:11.5px;color:var(--ink-2);margin-top:8px;display:flex;gap:12px"><span>▬ שיעורים</span><span style="display:flex;align-items:center;gap:5px"><span class="flag" style="width:7px;height:7px"></span>הגשה</span></div></div>
+      <div class="mini"><h3>בהמשך</h3><div style="font-size:13px;display:grid;gap:8px"><div style="display:flex;justify-content:space-between"><span>מבחן אמצע · מעגלים</span><b class="num">9 ימים</b></div><div style="display:flex;justify-content:space-between"><span>בוחן · הסתברות</span><b class="num">16 ימים</b></div></div></div>
+    </aside></div>`;
+  }
+  return `<div class="phone C">${status()}<div style="padding:4px 16px 0">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h1 style="font-size:26px;letter-spacing:-.02em">היום</h1><div class="seg" style="font-size:12px"><span>שעה</span><span class="on">יום</span><span>שבוע</span></div></div>
+    <div style="margin-top:12px;overflow:hidden">${filters}</div>
+    <div>${spine(false)}</div>
+    </div>${tabbar()}</div>`;
+}
+document.getElementById('root').innerHTML = { A, B, C }[D]();
+</script>
+</body>
+</html>

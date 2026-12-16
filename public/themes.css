@@ -1,0 +1,187 @@
+/* Themes beyond the plain colours (PALETTES in app.js). Selectors start with html:root[…] so they outrank style.css's
+   html.v2 / [data-theme] rules; mac.css rules are matched inside the same media query.
+   Part B (סגול זכוכית) and part D (the other colours under glass: data-glass) share their glass rules; each has its own
+   colours. Parts A (נתונים) and C (פרדס) were limited-time themes, removed 2026-12-10. */
+
+/* the "limited time" mark beside a theme's name in Settings → מראה (any theme with an end date) */
+.set-l .pal-tag { justify-self: start; align-self: start; width: max-content; margin: 3px 0 0; }
+.pal-tag { display: inline-block; margin-inline-start: 8px; padding: 1px 7px; border-radius: 6px; font-size: 11.5px; line-height: 18px; font-weight: 600; color: var(--acc-ink); background: var(--acc-soft); vertical-align: 1px; }
+
+/* ================================================================================================================
+   B · סגול זכוכית (glass), owner 2026-12-06, a permanent theme since 2026-12-09 (docs/themes/glass.md): the purple theme under Apple-style
+   liquid glass. A soft, blurry purple-blue wallpaper fills the whole screen; every surface is semi-transparent glass
+   with a heavy blur, a hairline rim and a faint light line on top. Kept flat on purpose (owner: "make sure it doesn't
+   pop out and looks kinda flat"): no drop shadows, no bevels, no specular blobs. The blur runs only on the screen's
+   main surfaces and the floating chrome; rows inside them are just translucent (an iPhone can't blur fifty rows).
+   ================================================================================================================ */
+html:root[data-palette="glass"] {
+  /* owner 2026-12-06: "background should be whiter, the theme and color should come from the cards themselves" */
+  --gl-bg: linear-gradient(135deg, rgb(238 234 255 / .62), rgb(228 238 255 / .54)); --gl-bg-2: rgb(255 255 255 / .30);
+  --gl-rim: rgb(120 104 236 / .16); --gl-hi: rgb(255 255 255 / .85);
+  --gl-blur: blur(32px) saturate(165%); --gl-blur-2: blur(44px) saturate(180%);
+  --gl-card: linear-gradient(135deg, rgb(116 86 234 / .80), rgb(72 118 242 / .74)); --gl-card-rim: rgb(255 255 255 / .22); --gl-card-hi: rgb(255 255 255 / .30);
+  --gl-wall-base: #F7F7FC; /* owner 2026-12-10: whitened, then "return the purple glass to how it was before" the same day */
+  --gl-wall:
+    radial-gradient(60% 38% at 92% 4%, rgb(124 100 238 / .16), transparent 70%),
+    radial-gradient(56% 36% at 2% 30%, rgb(86 132 246 / .14), transparent 70%),
+    radial-gradient(60% 40% at 10% 84%, rgb(96 140 250 / .12), transparent 70%),
+    radial-gradient(56% 36% at 86% 70%, rgb(140 104 236 / .12), transparent 70%);
+  --page: var(--gl-wall-base); --tile: rgb(255 255 255 / .55); --tile-2: rgb(110 100 230 / .08); --tile-bg: rgb(238 236 255 / .58);
+  --qa-bg: rgb(238 236 255 / .58); /* plain colours: other rules mix them (color-mix, rings), which a gradient would break */ --blk-bg: rgb(255 255 255 / .6); --sheet-bg: rgb(248 247 255 / .78);
+  --hair: rgb(52 44 120 / .09); --hair-2: rgb(52 44 120 / .13);
+  --tile-ring: 0 0 0 0 transparent; --card-shadow: 0 0 0 0 transparent; --pn-shadow: none;
+  --glass-bg: rgb(255 255 255 / .55); --glass-edge: rgb(120 104 236 / .14);
+  --card-deep: rgb(98 100 236);
+  background: var(--gl-wall-base);
+}
+html:root[data-palette="glass"][data-theme="dark"] {
+  --gl-bg: linear-gradient(180deg, rgb(255 255 255 / .085), rgb(255 255 255 / .05)); --gl-bg-2: rgb(255 255 255 / .04); --gl-rim: rgb(255 255 255 / .10); --gl-hi: rgb(255 255 255 / .09);
+  --gl-blur: blur(32px) saturate(115%); --gl-blur-2: blur(44px) saturate(120%); /* panels: neutral grey glass (owner 2026-12-09); the purple stays in the cards */
+  --gl-card: linear-gradient(135deg, rgb(104 78 222 / .70), rgb(56 100 226 / .64)); --gl-card-rim: rgb(255 255 255 / .14); --gl-card-hi: rgb(255 255 255 / .16);
+  --gl-wall-base: #0E0E16;
+  --gl-wall:
+    radial-gradient(60% 38% at 92% 4%, rgb(96 72 214 / .20), transparent 70%),
+    radial-gradient(56% 36% at 2% 30%, rgb(46 92 220 / .16), transparent 70%),
+    radial-gradient(60% 40% at 10% 84%, rgb(40 96 214 / .14), transparent 70%);
+  --tile: rgb(255 255 255 / .06); --tile-2: rgb(255 255 255 / .07); --tile-bg: rgb(255 255 255 / .065); --qa-bg: rgb(255 255 255 / .075); --card-deep: rgb(80 86 220); --blk-bg: rgb(40 40 46 / .6); --sheet-bg: rgb(24 24 28 / .80);
+  --hair: rgb(255 255 255 / .08); --hair-2: rgb(255 255 255 / .12);
+  --glass-bg: rgb(28 28 32 / .55); --glass-edge: rgb(255 255 255 / .10);
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-palette="glass"]:not([data-theme="light"]) {
+    --gl-bg: linear-gradient(180deg, rgb(255 255 255 / .085), rgb(255 255 255 / .05)); --gl-bg-2: rgb(255 255 255 / .04); --gl-rim: rgb(255 255 255 / .10); --gl-hi: rgb(255 255 255 / .09);
+    --gl-blur: blur(32px) saturate(115%); --gl-blur-2: blur(44px) saturate(120%); /* panels: neutral grey glass (owner 2026-12-09); the purple stays in the cards */
+    --gl-card: linear-gradient(135deg, rgb(104 78 222 / .70), rgb(56 100 226 / .64)); --gl-card-rim: rgb(255 255 255 / .14); --gl-card-hi: rgb(255 255 255 / .16);
+    --gl-wall-base: #0E0E16;
+    --gl-wall:
+      radial-gradient(60% 38% at 92% 4%, rgb(96 72 214 / .20), transparent 70%),
+      radial-gradient(56% 36% at 2% 30%, rgb(46 92 220 / .16), transparent 70%),
+      radial-gradient(60% 40% at 10% 84%, rgb(40 96 214 / .14), transparent 70%);
+    --tile: rgb(255 255 255 / .06); --tile-2: rgb(255 255 255 / .07); --tile-bg: rgb(255 255 255 / .065); --qa-bg: rgb(255 255 255 / .075); --card-deep: rgb(80 86 220); --blk-bg: rgb(40 40 46 / .6); --sheet-bg: rgb(24 24 28 / .80);
+    --hair: rgb(255 255 255 / .08); --hair-2: rgb(255 255 255 / .12);
+    --glass-bg: rgb(28 28 32 / .55); --glass-edge: rgb(255 255 255 / .10);
+  }
+}
+/* the wallpaper: fixed behind everything, blurred so the colours melt; the old top wash and the page colour step aside */
+html:root:is([data-palette="glass"], [data-glass])::before { content: ""; position: fixed; inset: -60px; z-index: -1; pointer-events: none;
+  background: var(--gl-wall), var(--gl-wall-base); filter: blur(28px); }
+html:root:is([data-palette="glass"], [data-glass]) body { background: transparent; }
+html:root:is([data-palette="glass"], [data-glass]) .wall > i { display: none; }
+/* the top bar's scroll edge: frosted instead of a band of page colour */
+html:root:is([data-palette="glass"], [data-glass]) .tb-edge { background: var(--glass-bg); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur);
+  -webkit-mask: linear-gradient(#000 calc(100% - 22px), transparent); mask: linear-gradient(#000 calc(100% - 22px), transparent); }
+
+/* the main surfaces: glass with the blur */
+html:root:is([data-palette="glass"], [data-glass]) :is(.tile, .group, .sh-list, .search, .banner, .qa-c, .pr, .whn, .sub-box, .lrn-intro-card, .adm-st, .adm-kpi, .ppl-grp, .sy-people, .sy-exams, .pg-week, .wk-col, .dn) {
+  background: var(--gl-bg); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur);
+  box-shadow: inset 0 0 0 1px var(--gl-rim), inset 0 1px 0 var(--gl-hi); }
+/* cards that repeat in long lists: the same glass, without the blur */
+html:root:is([data-palette="glass"], [data-glass]) :is(.card, .crs, .crs-hero, .pg-crs, .lq) { box-shadow: inset 0 0 0 1px var(--gl-rim), inset 0 1px 0 var(--gl-hi); }
+/* course banners (קורסים, התקדמות, ללמוד): the cards' tinted glass under each course's pattern, not a solid colour
+   (owner 2026-12-09: "make the courses and progress cards fit the current chosen theme… like on glass"). Only the image
+   changes, so each pattern keeps its own background-size; the cover sheds its coloured drop shadow (flat, like the rest). */
+html:root:is([data-palette="glass"], [data-glass]) :is(.crs, .crs-hero, .pg-crs, .pg-cover, .lrn-cover) .crs-ban {
+  background-color: transparent; background-image: var(--pat), var(--gl-card); box-shadow: inset 0 -1px 0 var(--gl-card-rim); }
+html:root:is([data-palette="glass"], [data-glass]) :is(.pg-cover, .lrn-cover) { box-shadow: inset 0 0 0 1px var(--gl-rim), inset 0 1px 0 var(--gl-hi); }
+/* the purple cards (the deck, the sheet's header, the stats): purple-to-blue tinted glass; the colour lives in the cards */
+html:root:is([data-palette="glass"], [data-glass]) .gloss { --g-bg: var(--gl-card); --g-rim: var(--gl-card-rim);
+  -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: inset 0 0 0 1px var(--gl-card-rim), inset 0 1px 0 var(--gl-card-hi); }
+html:root:is([data-palette="glass"], [data-glass]) .stat { background: var(--gl-card); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur);
+  box-shadow: inset 0 0 0 1px var(--gl-card-rim), inset 0 1px 0 var(--gl-card-hi); }
+/* the main button in a sheet, a pop-up or the welcome: the card's own purple-to-blue glass, not the deep solid colour
+   (owner 2026-12-13, on the homework's הגשה: "make it in the same theme of the app") */
+html:root:is([data-palette="glass"], [data-glass]) :is(.sheet, .modal .box, .intro, .tour) .btn.primary { color: #fff; background: var(--gl-card);
+  -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: inset 0 0 0 1px var(--gl-card-rim), inset 0 1px 0 var(--gl-card-hi); }
+/* sheets and pop-ups: heavier glass, the page dimmed less so its colours come through */
+html:root:is([data-palette="glass"], [data-glass]) :is(.sheet, .modal .box) { background: var(--sheet-bg); -webkit-backdrop-filter: var(--gl-blur-2); backdrop-filter: var(--gl-blur-2);
+  box-shadow: inset 0 1px 0 var(--gl-hi), inset 0 0 0 1px var(--gl-rim); }
+html:root:is([data-palette="glass"], [data-glass]) .sheet::backdrop { background: rgb(20 16 50 / .18); }
+/* the tab bar keeps its liquid glass, a little clearer, its rim and lens flat */
+html:root.v2:is([data-palette="glass"], [data-glass]) .nav-items { --lg-bg: rgb(255 255 255 / .30); --lg-shadow: transparent; --lg-shadow-2: transparent; }
+@media (min-width: 900px) and (min-height: 520px) {
+  html:root:is([data-palette="glass"], [data-glass]) .side { background: var(--glass-bg); -webkit-backdrop-filter: var(--gl-blur-2); backdrop-filter: var(--gl-blur-2); border-inline-end-color: var(--gl-rim); }
+  html:root:is([data-palette="glass"], [data-glass]) .pn { background: var(--gl-bg); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur);
+    box-shadow: inset 0 0 0 1px var(--gl-rim), inset 0 1px 0 var(--gl-hi); }
+}
+@media (prefers-contrast: more) { html:root:is([data-palette="glass"], [data-glass]) { --gl-bg: #fff; } }
+@media (prefers-reduced-transparency: reduce) {
+  html:root[data-palette="glass"] { --gl-bg: #F1EFFD; --tile: #fff; --sheet-bg: #F7F7FC; --gl-card: linear-gradient(135deg, #6A50D8, #4A72E0); }
+}
+
+/* ================================================================================================================
+   D · the glass version of every colour (owner 2026-12-10: "add another theme for each color - like the new purple
+   glass theme… exactly the same as the purple glass in varying color themes"; docs/themes/glass.md). Each is its base
+   colour theme (data-palette="orange|sea|forest|peach", so the accent, chips and texts are that theme's) plus
+   data-glass, which turns on the shared glass rules of part B. The values below are סגול זכוכית's, written once with
+   each colour's hues: --gh1 → --gh2 the cards' two hues (purple → blue there), --gp1/--gp2 their pale tints for the
+   panels, --gk the ink for hairlines, --gwl/--gwd the light and dark wallpaper base (light made whiter 2026-12-10), --gd1/--gd2 the cards in dark.
+   ================================================================================================================ */
+html:root[data-palette="orange"][data-glass] { /* orange → red-orange */
+  --gh1: 236 112 14; --gh2: 214 72 34; --gp1: 255 240 226; --gp2: 255 232 226; --gk: 110 60 20;
+  --gwl: 253 251 249; --gwd: 20 15 11; --gd1: 214 98 14; --gd2: 190 60 30; }
+html:root[data-palette="sea"][data-glass] { /* sea blue → teal */
+  --gh1: 22 128 180; --gh2: 18 150 160; --gp1: 228 242 252; --gp2: 226 246 246; --gk: 20 60 90;
+  --gwl: 249 251 253; --gwd: 11 16 22; --gd1: 16 110 160; --gd2: 14 128 140; }
+html:root[data-palette="forest"][data-glass] { /* forest green → teal green */
+  --gh1: 44 122 76; --gh2: 24 128 120; --gp1: 232 245 236; --gp2: 228 245 242; --gk: 25 70 45;
+  --gwl: 249 251 249; --gwd: 11 17 13; --gd1: 36 108 66; --gd2: 20 112 104; }
+html:root[data-palette="peach"][data-glass] { /* peach → rose */
+  --gh1: 212 106 87; --gh2: 196 78 120; --gp1: 255 236 232; --gp2: 252 232 240; --gk: 110 50 45;
+  --gwl: 254 253 252; --gwd: 21 15 14; --gd1: 190 92 76; --gd2: 172 66 104;
+  /* owner 2026-12-10: "make the peach glass background whiter": a whiter base and half the haze of the others (dark keeps
+     the shared wallpaper: the dark rules below come later and win) */
+  --gl-wall:
+    radial-gradient(60% 38% at 92% 4%, rgb(var(--gh1) / .06), transparent 70%),
+    radial-gradient(56% 36% at 2% 30%, rgb(var(--gh2) / .05), transparent 70%),
+    radial-gradient(60% 40% at 10% 84%, rgb(var(--gh2) / .04), transparent 70%),
+    radial-gradient(56% 36% at 86% 70%, rgb(var(--gh1) / .04), transparent 70%); }
+html:root[data-glass] {
+  --gl-bg: linear-gradient(135deg, rgb(var(--gp1) / .62), rgb(var(--gp2) / .54)); --gl-bg-2: rgb(255 255 255 / .30);
+  --gl-rim: rgb(var(--gh1) / .16); --gl-hi: rgb(255 255 255 / .85);
+  --gl-blur: blur(32px) saturate(165%); --gl-blur-2: blur(44px) saturate(180%);
+  --gl-card: linear-gradient(135deg, rgb(var(--gh1) / .80), rgb(var(--gh2) / .74)); --gl-card-rim: rgb(255 255 255 / .22); --gl-card-hi: rgb(255 255 255 / .30);
+  --gl-wall-base: rgb(var(--gwl));
+  --gl-wall:
+    radial-gradient(60% 38% at 92% 4%, rgb(var(--gh1) / .11), transparent 70%),
+    radial-gradient(56% 36% at 2% 30%, rgb(var(--gh2) / .10), transparent 70%),
+    radial-gradient(60% 40% at 10% 84%, rgb(var(--gh2) / .08), transparent 70%),
+    radial-gradient(56% 36% at 86% 70%, rgb(var(--gh1) / .08), transparent 70%);
+  --page: var(--gl-wall-base); --tile: rgb(255 255 255 / .55); --tile-2: rgb(var(--gh1) / .08); --tile-bg: rgb(var(--gp1) / .58);
+  --qa-bg: rgb(var(--gp1) / .58); --blk-bg: rgb(255 255 255 / .6); --sheet-bg: rgb(var(--gwl) / .78);
+  --hair: rgb(var(--gk) / .09); --hair-2: rgb(var(--gk) / .13);
+  --tile-ring: 0 0 0 0 transparent; --card-shadow: 0 0 0 0 transparent; --pn-shadow: none;
+  --glass-bg: rgb(255 255 255 / .55); --glass-edge: rgb(var(--gh1) / .14);
+  --card-deep: rgb(var(--gh1));
+  background: var(--gl-wall-base);
+}
+html:root[data-glass][data-theme="dark"] {
+  --gl-bg: linear-gradient(180deg, rgb(255 255 255 / .085), rgb(255 255 255 / .05)); --gl-bg-2: rgb(255 255 255 / .04); --gl-rim: rgb(255 255 255 / .10); --gl-hi: rgb(255 255 255 / .09);
+  --gl-blur: blur(32px) saturate(115%); --gl-blur-2: blur(44px) saturate(120%); /* panels: neutral grey glass, like סגול זכוכית; the colour stays in the cards */
+  --gl-card: linear-gradient(135deg, rgb(var(--gd1) / .70), rgb(var(--gd2) / .64)); --gl-card-rim: rgb(255 255 255 / .14); --gl-card-hi: rgb(255 255 255 / .16);
+  --gl-wall-base: rgb(var(--gwd));
+  --gl-wall:
+    radial-gradient(60% 38% at 92% 4%, rgb(var(--gd1) / .20), transparent 70%),
+    radial-gradient(56% 36% at 2% 30%, rgb(var(--gd2) / .16), transparent 70%),
+    radial-gradient(60% 40% at 10% 84%, rgb(var(--gd2) / .14), transparent 70%);
+  --tile: rgb(255 255 255 / .06); --tile-2: rgb(255 255 255 / .07); --tile-bg: rgb(255 255 255 / .065); --qa-bg: rgb(255 255 255 / .075); --card-deep: rgb(var(--gd1)); --blk-bg: rgb(40 40 46 / .6); --sheet-bg: rgb(24 24 28 / .80);
+  --hair: rgb(255 255 255 / .08); --hair-2: rgb(255 255 255 / .12);
+  --glass-bg: rgb(28 28 32 / .55); --glass-edge: rgb(255 255 255 / .10);
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-glass]:not([data-theme="light"]) {
+    --gl-bg: linear-gradient(180deg, rgb(255 255 255 / .085), rgb(255 255 255 / .05)); --gl-bg-2: rgb(255 255 255 / .04); --gl-rim: rgb(255 255 255 / .10); --gl-hi: rgb(255 255 255 / .09);
+    --gl-blur: blur(32px) saturate(115%); --gl-blur-2: blur(44px) saturate(120%);
+    --gl-card: linear-gradient(135deg, rgb(var(--gd1) / .70), rgb(var(--gd2) / .64)); --gl-card-rim: rgb(255 255 255 / .14); --gl-card-hi: rgb(255 255 255 / .16);
+    --gl-wall-base: rgb(var(--gwd));
+    --gl-wall:
+      radial-gradient(60% 38% at 92% 4%, rgb(var(--gd1) / .20), transparent 70%),
+      radial-gradient(56% 36% at 2% 30%, rgb(var(--gd2) / .16), transparent 70%),
+      radial-gradient(60% 40% at 10% 84%, rgb(var(--gd2) / .14), transparent 70%);
+    --tile: rgb(255 255 255 / .06); --tile-2: rgb(255 255 255 / .07); --tile-bg: rgb(255 255 255 / .065); --qa-bg: rgb(255 255 255 / .075); --card-deep: rgb(var(--gd1)); --blk-bg: rgb(40 40 46 / .6); --sheet-bg: rgb(24 24 28 / .80);
+    --hair: rgb(255 255 255 / .08); --hair-2: rgb(255 255 255 / .12);
+    --glass-bg: rgb(28 28 32 / .55); --glass-edge: rgb(255 255 255 / .10);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html:root[data-glass] { --gl-bg: rgb(var(--gp1)); --tile: #fff; --sheet-bg: rgb(var(--gwl)); --gl-card: linear-gradient(135deg, rgb(var(--gh1)), rgb(var(--gh2))); }
+}

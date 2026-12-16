@@ -1,0 +1,109 @@
+/* Round 5 "flat liquid glass" (2026-12-16), a style layer over the real app for stills only (injected by capture.mjs over
+   the glass palette). Owner: "keep the same layout of the app and just upgrade the design to floating pill nav menu with
+   liquid glass background blurred flat no pop theme design".
+   Rules of the look:
+   1. Three layers only: the wallpaper (soft, fixed, blurred) · glass (every surface) · ink (text, icons). No fourth.
+   2. Flat: no drop shadows, no gradients inside surfaces, no bevels, no glow. Depth comes only from blur + translucency
+      and a 1px rim. Colour is a tint, never a slab: the accent fills only small things (the selected tab, a primary
+      button, the "now" marker, a badge).
+   3. Floating chrome: the phone's tab pill and top pill and the Mac sidebar float on the wallpaper, detached from the
+      edges, made of the same glass as everything else.
+   4. One radius family: 22 (surfaces) / 14 (things inside them) / 999 (pills). One hairline. */
+
+html:root[data-r5][data-palette] {
+  --r5-wall: #F2F3F8;
+  --r5-glass: rgb(255 255 255 / .50);
+  --r5-glass-2: rgb(255 255 255 / .42);            /* rows / things inside a surface */
+  --r5-blur: blur(30px) saturate(175%);
+  --r5-rim: rgb(255 255 255 / .75);                /* light edge, inside */
+  --r5-line: rgb(36 38 80 / .075);                 /* the one hairline */
+  --r5-tint: rgb(98 92 214 / .10);                 /* the accent as a tint */
+  --r5-tint-2: rgb(98 92 214 / .16);
+  --r5-ink: #191B2E; --r5-ink-2: #5C6074; --r5-acc: #5A55C4; --r5-acc-ink: #3D3F9E;
+  --gl-wall-base: var(--r5-wall);
+  /* two broad colour fields, not blobs: lavender from the top corner, pale sky from the opposite one */
+  --gl-wall:
+    radial-gradient(90% 60% at 100% 0%, rgb(160 146 246 / .34), transparent 70%),
+    radial-gradient(90% 64% at 0% 100%, rgb(132 182 250 / .30), transparent 72%),
+    radial-gradient(60% 40% at 0% 20%, rgb(190 176 250 / .16), transparent 70%);
+  --gl-bg: var(--r5-glass); --gl-rim: var(--r5-line); --gl-hi: var(--r5-rim); --gl-blur: var(--r5-blur);
+  --gl-card: rgb(236 234 255 / .62); --gl-card-rim: var(--r5-line); --gl-card-hi: var(--r5-rim);
+  --tile: var(--r5-glass); --tile-bg: var(--r5-glass); --qa-bg: var(--r5-glass); --tile-2: var(--r5-tint);
+  --hair: var(--r5-line); --hair-2: rgb(36 38 80 / .12);
+  --ink: var(--r5-ink); --ink-2: var(--r5-ink-2);
+  --glass-bg: var(--r5-glass); --glass-edge: var(--r5-line);
+  --sheet-bg: rgb(250 250 253 / .80);
+}
+/* 1 · surfaces: one glass, flat, the rim inside */
+html:root[data-r5][data-palette] :is(.tile, .group, .sh-list, .search, .banner, .pr, .whn, .sub-box, .card, .crs, .crs-hero, .pg-crs, .lq, .dn, .wk-col, .pg-week) {
+  background: var(--r5-glass); -webkit-backdrop-filter: var(--r5-blur); backdrop-filter: var(--r5-blur);
+  box-shadow: inset 0 0 0 1px var(--r5-line), inset 0 1px 0 var(--r5-rim) !important; border-radius: 22px; }
+/* 2 · the colour cards (Today's deck, the stats, the planner's card): tinted glass with ink, not a purple slab */
+html:root[data-r5][data-palette] .gloss {
+  --g-bg: rgb(232 230 255 / .66); --g-ink: #22245E; --g-chip: rgb(255 255 255 / .6); --g-track: rgb(98 92 214 / .14);
+  --g-fill: var(--r5-acc); --g-knob: var(--r5-acc); --g-well: rgb(255 255 255 / .5); --g-well-2: rgb(255 255 255 / .42);
+  --g-line: rgb(98 92 214 / .14); --g-rim: var(--r5-line); --g-bar: rgb(98 92 214 / .3); --g-bar-on: var(--r5-acc); --g-bar-off: rgb(98 92 214 / .16);
+  background: var(--g-bg) !important; color: var(--g-ink);
+  box-shadow: inset 0 0 0 1px var(--r5-line), inset 0 1px 0 var(--r5-rim) !important; border-radius: 26px; }
+html:root[data-r5][data-palette] .gloss :is(.k-ic, .gl-ic, .k-ico) { background: rgb(255 255 255 / .55) !important; }
+html:root[data-r5][data-palette] .gloss .k-ic svg { stroke: var(--r5-acc-ink); }
+html:root[data-r5][data-palette] .stat { background: rgb(232 230 255 / .6) !important; color: var(--r5-ink); box-shadow: inset 0 0 0 1px var(--r5-line), inset 0 1px 0 var(--r5-rim) !important; }
+html:root[data-r5][data-palette] .stat * { color: inherit; }
+html:root[data-r5][data-palette] :is(.crs, .crs-hero, .pg-crs, .pg-cover, .lrn-cover) .crs-ban { background-image: var(--pat), linear-gradient(rgb(226 224 255 / .7), rgb(226 224 255 / .7)); }
+/* 3 · buttons and circles: glass capsules; the primary is the one solid accent */
+html:root[data-r5][data-palette] .qa-c { background: var(--r5-glass); -webkit-backdrop-filter: var(--r5-blur); backdrop-filter: var(--r5-blur);
+  box-shadow: inset 0 0 0 1px var(--r5-line), inset 0 1px 0 var(--r5-rim); color: var(--r5-acc-ink); }
+html:root[data-r5][data-palette] .btn.primary { background: var(--r5-acc) !important; color: #fff; box-shadow: none !important; }
+html:root[data-r5][data-palette] :is(.btn:not(.primary), .tile-add, .pn-add) { box-shadow: inset 0 0 0 1px var(--r5-line) !important; }
+/* 4 · floating chrome, phone: the top pill and the tab pill, same glass, flat; the selected tab is a tinted lozenge */
+html:root[data-r5][data-palette] .tb-actions { box-shadow: none; }
+html:root[data-r5][data-palette] .tb-actions::before { background: var(--r5-glass) !important; box-shadow: inset 0 0 0 1px var(--r5-line), inset 0 1px 0 var(--r5-rim) !important; border: 0 !important; }
+html:root.v2[data-r5][data-palette] .nav-items {
+  --lg-bg: rgb(255 255 255 / .56); --lg-rim: var(--r5-line); --lg-hi: var(--r5-rim); --lg-lo: transparent;
+  --lg-lens: var(--r5-tint-2); --lg-shadow: transparent; --lg-shadow-2: transparent; --lg-lens-shadow: transparent;
+  height: 62px; padding: 5px; width: min(100%, 360px);
+  box-shadow: inset 0 0 0 1px var(--r5-line), inset 0 1px 0 var(--r5-rim) !important; border-color: transparent !important; }
+html:root.v2[data-r5][data-palette] .nav-ind { height: 52px; background: var(--r5-tint-2) !important; box-shadow: none !important; }
+html:root.v2[data-r5][data-palette] .nav-items a { color: var(--r5-ink-2); }
+html:root.v2[data-r5][data-palette] .nav-items a.active { color: var(--r5-acc-ink); }
+/* the content scrolls under the floating pills and fades there (scroll edge), no band */
+html:root[data-r5][data-palette] .tb-edge { background: transparent !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+/* 5 · Mac: the sidebar floats as a glass pane, inset from the window; the panels are the same glass */
+@media (min-width: 900px) and (min-height: 520px) {
+  html:root[data-r5][data-palette] .side {
+    inset-block: 10px; inset-inline-start: 10px; width: calc(var(--sb-w) - 4px); border-radius: 22px;
+    padding-top: calc(var(--safe-t) + 6px);
+    background: rgb(255 255 255 / .5) !important; -webkit-backdrop-filter: var(--r5-blur); backdrop-filter: var(--r5-blur);
+    border: 0 !important; box-shadow: inset 0 0 0 1px var(--r5-line), inset 0 1px 0 var(--r5-rim); }
+  html:root[data-r5][data-palette] main { margin-inline-start: calc(var(--sb-w) + 16px); }
+  html:root[data-r5][data-palette] .sb-ind { background: var(--r5-tint-2); box-shadow: none; border-radius: 10px; }
+  html:root[data-r5][data-palette] :is(.sb-nav a, .sb-row) { border-radius: 10px; }
+  html:root[data-r5][data-palette] .pn { background: var(--r5-glass) !important; -webkit-backdrop-filter: var(--r5-blur); backdrop-filter: var(--r5-blur);
+    box-shadow: inset 0 0 0 1px var(--r5-line), inset 0 1px 0 var(--r5-rim) !important; border-radius: 22px; }
+  html:root[data-r5][data-palette] :is(.tint-btn, .tb-btn) { height: 32px; border-radius: 999px; padding: 0 13px 0 14px;
+    background: var(--r5-glass) !important; -webkit-backdrop-filter: var(--r5-blur); backdrop-filter: var(--r5-blur);
+    box-shadow: inset 0 0 0 1px var(--r5-line), inset 0 1px 0 var(--r5-rim) !important; }
+}
+
+/* 6 · dark: graphite glass over a deep indigo night; the accent a little lighter */
+html:root[data-r5][data-palette][data-theme="dark"] {
+  --r5-wall: #0E0F16; --r5-glass: rgb(255 255 255 / .06); --r5-glass-2: rgb(255 255 255 / .04);
+  --r5-blur: blur(30px) saturate(140%); --r5-rim: rgb(255 255 255 / .07); --r5-line: rgb(255 255 255 / .08);
+  --r5-tint: rgb(140 132 255 / .14); --r5-tint-2: rgb(140 132 255 / .22);
+  --r5-ink: #ECEDF5; --r5-ink-2: #9DA1B5; --r5-acc: #7C77E6; --r5-acc-ink: #C3C0FA;
+  --gl-wall:
+    radial-gradient(90% 60% at 100% 0%, rgb(96 80 220 / .30), transparent 70%),
+    radial-gradient(90% 64% at 0% 100%, rgb(40 90 200 / .24), transparent 72%);
+  --hair-2: rgb(255 255 255 / .12); --sheet-bg: rgb(24 25 32 / .82);
+}
+html:root[data-r5][data-palette][data-theme="dark"] .gloss { --g-bg: rgb(140 132 255 / .14); --g-ink: #ECEBFF; --g-chip: rgb(255 255 255 / .1);
+  --g-track: rgb(255 255 255 / .14); --g-fill: #A9A5F5; --g-knob: #fff; --g-well: rgb(0 0 0 / .14); --g-well-2: rgb(0 0 0 / .16); --g-line: rgb(255 255 255 / .12); }
+html:root[data-r5][data-palette][data-theme="dark"] .gloss :is(.k-ic, .gl-ic, .k-ico) { background: rgb(255 255 255 / .1) !important; }
+html:root[data-r5][data-palette][data-theme="dark"] .gloss .k-ic svg { stroke: #C3C0FA; }
+html:root[data-r5][data-palette][data-theme="dark"] .stat { background: rgb(140 132 255 / .12) !important; }
+html:root.v2[data-r5][data-palette][data-theme="dark"] .nav-items { --lg-bg: rgb(30 31 40 / .5); }
+html:root[data-r5][data-palette][data-theme="dark"] .crs-ban { background-image: var(--pat), linear-gradient(rgb(120 112 240 / .18), rgb(120 112 240 / .18)) !important; }
+@media (min-width: 900px) and (min-height: 520px) {
+  html:root[data-r5][data-palette][data-theme="dark"] .side { background: rgb(255 255 255 / .05) !important; }
+}

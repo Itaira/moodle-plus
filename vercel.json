@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index?__p=/api/:path*" }
+  ],
+  "functions": {
+    "api/index.js": { "maxDuration": 300 },
+    "api/library-tick.js": {
+      "maxDuration": 300,
+      "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "library-tick" }]
+    }
+  },
+  "crons": [
+    { "path": "/api/cron/sync", "schedule": "0 4 * * *" }
+  ],
+  "schedules": {
+    "library-hourly": { "schedule": "0 * * * *", "path": "/api/cron/library", "requestMethod": "GET" },
+    "jobs-daily": { "schedule": "0 3 * * *", "path": "/api/cron/jobs", "requestMethod": "GET" },
+    "push-hourly": { "schedule": "30 * * * *", "path": "/api/cron/push", "requestMethod": "GET" },
+    "news-daily": { "schedule": "*/15 5-8 * * *", "timezone": "Asia/Jerusalem", "path": "/api/cron/news", "requestMethod": "GET" }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('~/claude-projects/sravivlaw/')('playwright');
+const B = 'http://localhost:4191', out = new URL('./sbfloat/', import.meta.url).pathname;
+const browser = await chromium.launch({ channel: 'chrome' });
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, locale: 'he-IL', colorScheme: 'light' });
+await ctx.addInitScript(() => { localStorage.setItem('mo-theme', 'light'); localStorage.setItem('mo-whatsnew-seen', '999'); });
+const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
+await page.goto(B + '/');
+await page.evaluate(() => fetch('/api/connect', { method: 'POST', headers: { 'x-mo': '1', 'content-type': 'application/json' }, body: JSON.stringify({ demo: true }) }));
+await page.goto(B + '/?p=1#/settings?p=look'); await page.waitForTimeout(1200); await page.keyboard.press('Escape');
+await page.locator('[data-action="setPalette"][data-k="purple"]').click(); await page.waitForTimeout(600);
+await page.goto(B + '/?p=2#/today'); await page.waitForTimeout(1500); await page.keyboard.press('Escape');
+await page.screenshot({ path: `${out}purple-off.png` });
+await page.evaluate(() => { const u = JSON.parse(localStorage.getItem('mo-ui') || '{}'); u.sbFloat = true; localStorage.setItem('mo-ui', JSON.stringify(u)); });
+await page.goto(B + '/?p=3#/today'); await page.waitForTimeout(1500); await page.keyboard.press('Escape');
+await page.screenshot({ path: `${out}purple-on.png` });
+console.log({ palette: await page.evaluate(() => document.documentElement.dataset.palette || 'purple'), errs });
+await browser.close();

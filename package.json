@@ -1,0 +1,25 @@
+{
+  "name": "moodle-organizer",
+  "version": "1.0.0",
+  "description": "Personal Moodle organiser: timetable, homework planner, study plan, materials and news",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "env -u DATABASE_URL -u POSTGRES_URL -u KV_REST_API_URL -u KV_REST_API_TOKEN -u UPSTASH_REDIS_REST_URL -u UPSTASH_REDIS_REST_TOKEN node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@dicebear/collection": "^9.4.2",
+    "@dicebear/core": "^9.4.3",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@neondatabase/serverless": "^1.2.0",
+    "@vercel/queue": "0.11.0",
+    "unpdf": "^3.0.0",
+    "web-push": "^3.6.7",
+    "zod": "^4.6.7"
+  }
+}

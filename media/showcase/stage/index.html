@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Moodle+ · showcase stage</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #ECEEF5; --ink: #15171C; --ink-2: #4A4F5C;
+    --b1: rgb(134 115 180 / .60); --b2: rgb(94 152 147 / .50); --b3: rgb(173 107 105 / .46); --b4: rgb(90 85 166 / .40);
+    --pill: rgb(255 255 255 / .74); --pill-edge: rgb(20 22 27 / .08);
+    --font: system-ui, -apple-system, "SF Hebrew", "Noto Sans Hebrew", sans-serif;
+    --spring: linear(0, 0.006 1.2%, 0.026 2.8%, 0.057 4.2%, 0.096 5.8%, 0.191 8.8%, 0.413 15%, 0.514 18%, 0.613 21.2%, 0.698 24.5%, 0.765 27.5%, 0.825 30.8%, 0.873 34%, 0.914 37.5%, 0.946 41.2%, 0.971 45.5%, 0.989 50.2%, 1.000 55.5%, 1.006 67.2%, 1);
+    --out: cubic-bezier(.22, 1, .36, 1);
+  }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: clip; background: var(--bg); font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; transition: background-color 1.2s ease; }
+  body.dark { --bg: #101216; --ink: #F2F3F5; --ink-2: #B4B8C2; --pill: rgb(30 33 38 / .72); --pill-edge: rgb(255 255 255 / .1); }
+
+  /* drifting colour mesh */
+  .mesh { position: absolute; inset: -300px; transition: opacity 1.4s ease; }
+  .mesh i { position: absolute; border-radius: 50%; animation: drift 26s ease-in-out infinite alternate; }
+  .mesh i:nth-child(1) { width: 1500px; height: 1250px; right: -100px; top: -150px; background: radial-gradient(closest-side, var(--b1), transparent); }
+  .mesh i:nth-child(2) { width: 1400px; height: 1150px; left: -100px; bottom: -150px; background: radial-gradient(closest-side, var(--b2), transparent); animation-duration: 31s; animation-direction: alternate-reverse; }
+  .mesh i:nth-child(3) { width: 1200px; height: 1000px; right: 380px; bottom: -250px; background: radial-gradient(closest-side, var(--b3), transparent); animation-duration: 23s; }
+  .mesh i:nth-child(4) { width: 1100px; height: 900px; left: 400px; top: -250px; background: radial-gradient(closest-side, var(--b4), transparent); animation-duration: 35s; }
+  .mesh.d { opacity: 0; --b1: rgb(62 67 146 / .62); --b2: rgb(36 91 102 / .6); --b3: rgb(102 48 63 / .62); --b4: rgb(39 43 94 / .7); }
+  body.dark .mesh.d { opacity: 1; } body.dark .mesh.l { opacity: 0; }
+  @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(120px, -70px) scale(1.12); } }
+  .bgclip { position: fixed; inset: 0; overflow: clip; }
+  .grain { position: absolute; inset: 0; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: overlay; }
+
+  /* the Mac window */
+  .win-wrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .win { position: absolute; left: 320px; top: 56px; width: 1280px; height: 800px; transform-origin: 640px 400px; transform: translate(0, 0) scale(1.08);
+    border-radius: 14px; overflow: hidden; background: #F4F5F7;
+    box-shadow: 0 0 0 1px rgb(20 22 27 / .14), 0 2px 6px rgb(20 22 27 / .08), 0 40px 90px -20px rgb(28 26 60 / .45), 0 90px 160px -60px rgb(28 26 60 / .35);
+    opacity: 0; will-change: transform; }
+  body.dark .win { box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 40px 90px -20px rgb(0 0 0 / .7), 0 90px 160px -60px rgb(0 0 0 / .6); }
+  .win iframe { position: absolute; inset: 0; width: 1280px; height: 800px; border: 0; display: block; }
+  .lights { position: absolute; left: 14px; top: 9px; display: flex; gap: 8px; z-index: 2; pointer-events: none; direction: ltr; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .18); }
+  .lights i:nth-child(1) { background: #FF5F57; } .lights i:nth-child(2) { background: #FEBC2E; } .lights i:nth-child(3) { background: #28C840; }
+
+  /* captions */
+  .cap { position: absolute; left: 50%; bottom: 46px; transform: translate(-50%, 16px); opacity: 0; display: grid; justify-items: center; gap: 4px;
+    padding: 16px 34px 18px; border-radius: 24px; background: var(--pill); box-shadow: 0 0 0 1px var(--pill-edge), 0 18px 40px -18px rgb(20 22 40 / .35);
+    backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); white-space: nowrap; transition: opacity .45s ease, transform .6s var(--out); z-index: 5; }
+  .cap.on { opacity: 1; transform: translate(-50%, 0); }
+  .cap b { font-size: 34px; line-height: 42px; font-weight: 680; letter-spacing: -.015em; }
+  .cap span { font-size: 21px; line-height: 28px; color: var(--ink-2); font-weight: 450; }
+
+  /* title card */
+  .title { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; z-index: 4; pointer-events: none; }
+  .title img { width: 196px; height: 196px; border-radius: 44px; box-shadow: 0 30px 60px -20px rgb(40 30 90 / .45), 0 0 0 1px rgb(255 255 255 / .4) inset; opacity: 0; transform: scale(.7); }
+  .title h1 { margin: 10px 0 0; font-size: 104px; line-height: 1; font-weight: 760; letter-spacing: -.03em; opacity: 0; transform: translateY(18px); }
+  .title p { margin: 0; font-size: 34px; line-height: 44px; color: var(--ink-2); font-weight: 450; opacity: 0; transform: translateY(14px); }
+  .title small { margin-top: 18px; font-size: 21px; color: var(--ink-2); letter-spacing: .02em; opacity: 0; display: flex; gap: 14px; align-items: center; }
+  .title small i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .5; }
+  .title.in img { animation: pop 1.1s var(--spring) forwards; }
+  .title.in h1 { animation: rise .9s var(--out) .18s forwards; }
+  .title.in p { animation: rise .9s var(--out) .36s forwards; }
+  .title.in small { animation: rise .9s var(--out) .6s forwards; }
+  .title.out { transition: opacity .55s ease, transform .8s var(--out); opacity: 0; transform: translateY(-40px) scale(.96); }
+  @keyframes pop { to { opacity: 1; transform: scale(1); } }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* cursor */
+  .cur { position: absolute; left: 0; top: 0; width: 30px; height: 30px; z-index: 9; pointer-events: none; opacity: 0; transition: opacity .35s ease; will-change: transform; }
+  .cur.on { opacity: 1; }
+  .cur svg { width: 30px; height: 30px; display: block; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35)); transition: transform .12s ease; transform-origin: 4px 3px; }
+  .cur.down svg { transform: scale(.86); }
+  .ripple { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 8; pointer-events: none;
+    background: radial-gradient(circle, rgb(90 85 166 / .32), rgb(90 85 166 / .14) 60%, transparent 70%); box-shadow: 0 0 0 2px rgb(90 85 166 / .45);
+    animation: rip .6s var(--out) forwards; }
+  @keyframes rip { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+  /* key hint */
+  .key { position: absolute; left: 50%; top: 40px; transform: translate(-50%, -10px); opacity: 0; z-index: 6; display: flex; gap: 8px; align-items: center; direction: ltr;
+    padding: 10px 18px; border-radius: 14px; background: var(--pill); box-shadow: 0 0 0 1px var(--pill-edge), 0 12px 30px -14px rgb(20 22 40 / .35); backdrop-filter: blur(20px);
+    font-size: 22px; font-weight: 600; transition: opacity .3s ease, transform .4s var(--out); }
+  .key.on { opacity: 1; transform: translate(-50%, 0); }
+  .key kbd { font: 600 22px/1 var(--font); min-width: 38px; height: 38px; display: grid; place-items: center; padding: 0 9px; border-radius: 9px; background: rgb(255 255 255 / .8); box-shadow: 0 0 0 1px rgb(20 22 27 / .14), 0 2px 0 rgb(20 22 27 / .14); color: #15171C; }
+  .key em { font-style: normal; font-size: 19px; color: var(--ink-2); font-weight: 500; direction: rtl; margin-left: 6px; }
+</style>
+</head>
+<body>
+  <div class="bgclip"><div class="mesh l"><i></i><i></i><i></i><i></i></div><div class="mesh d"><i></i><i></i><i></i><i></i></div></div>
+  <div class="grain"></div>
+  <div class="win-wrap"><div class="win" id="win"><div class="lights"><i></i><i></i><i></i></div><iframe id="app" src="about:blank" title="Moodle+"></iframe></div></div>
+  <div class="title" id="title"><img src="icon.png" alt=""><h1><bdi>Moodle+</bdi></h1><p>כל הסמסטר שלך, במקום אחד.</p><small><span>Moodle</span><i></i><span>Mac</span><i></i><span>iPhone</span></small></div>
+  <div class="cap" id="cap"><b></b><span></span></div>
+  <div class="key" id="key"></div>
+  <div class="cur" id="cur"><svg viewBox="0 0 30 30"><path d="M5 3.2v20.6l5.3-5.1 3.3 7.6 3.5-1.5-3.3-7.5h7.3z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const win = $('#win'), cur = $('#cur'), cap = $('#cap'), key = $('#key'), title = $('#title');
+  let cx = 1500, cy = 980, pin = null, moving = false;
+  // the cursor stays glued to its point in the window while the window zooms
+  (function glue() { if (pin && !moving) { const [x, y] = window.stage.pt(pin[0], pin[1]); cx = x; cy = y; cur.style.transform = `translate(${x - 4}px, ${y - 3}px)`; } requestAnimationFrame(glue); })();
+  let W = { tx: 0, ty: 0, s: 1.08 };
+  const setW = (w, ms = 0, ease = 'cubic-bezier(.65,0,.35,1)') => {
+    W = { ...W, ...w };
+    win.style.transition = ms ? `transform ${ms}ms ${ease}, opacity ${Math.min(ms, 700)}ms ease` : 'none';
+    win.style.transform = `translate(${W.tx}px, ${W.ty}px) scale(${W.s})`;
+  };
+  window.stage = {
+    load(url) { return new Promise((r) => { $('#app').onload = () => r(); $('#app').src = url; }); },
+    async intro() {
+      title.classList.add('in'); await sleep(2700);
+      title.classList.add('out');
+      setW({ ty: 90, s: 0.98 }); win.style.opacity = 0; void win.offsetWidth;
+      win.style.opacity = 1; setW({ ty: 0, s: 1.08 }, 1300, 'var(--spring)');
+      await sleep(1300);
+    },
+    async outro() {
+      this.caption(); cur.classList.remove('on'); pin = null;
+      setW({ ty: 60, s: 0.9 }, 900, 'cubic-bezier(.4,0,.2,1)'); win.style.opacity = 0;
+      await sleep(500);
+      title.style.display = ''; title.className = 'title'; void title.offsetWidth;
+      title.querySelector('p').textContent = 'הסמסטר שלך, מסודר.';
+      title.classList.add('in'); await sleep(3600);
+    },
+    caption(t, s) {
+      cap.classList.remove('on');
+      if (!t) return;
+      setTimeout(() => { cap.querySelector('b').textContent = t; cap.querySelector('span').textContent = s || ''; cap.classList.add('on'); }, cap.dataset.shown ? 420 : 0);
+      cap.dataset.shown = 1;
+    },
+    keyHint(html) { if (!html) { key.classList.remove('on'); return; } key.innerHTML = html; key.classList.add('on'); },
+    // window-local point (app CSS px) → stage px, with the current transform
+    pt(x, y) { const r = win.getBoundingClientRect(); const k = r.width / 1280; return [r.left + x * k, r.top + y * k]; },
+    // move to a window-local point (app CSS px); the end point is re-evaluated each frame so it tracks zooms
+    async move(lx, ly, ms = 700) {
+      cur.classList.add('on'); moving = true;
+      const x0 = cx, y0 = cy, t0 = performance.now();
+      const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      await new Promise((done) => {
+        const f = (now) => {
+          const t = Math.min(1, (now - t0) / ms), e = ease(t);
+          const [x, y] = this.pt(lx, ly);
+          const mx = (x0 + x) / 2 + (y - y0) * 0.08, my = (y0 + y) / 2 - (x - x0) * 0.08; // a slight arc, like a hand
+          const px = (1 - e) * (1 - e) * x0 + 2 * (1 - e) * e * mx + e * e * x, py = (1 - e) * (1 - e) * y0 + 2 * (1 - e) * e * my + e * e * y;
+          cx = px; cy = py; cur.style.transform = `translate(${px - 4}px, ${py - 3}px)`;
+          if (t < 1) requestAnimationFrame(f); else done();
+        };
+        requestAnimationFrame(f);
+      });
+      pin = [lx, ly]; moving = false;
+      return this.pt(lx, ly);
+    },
+    press(down) { cur.classList.toggle('down', down); if (down) { const r = document.createElement('i'); r.className = 'ripple'; r.style.left = cx + 'px'; r.style.top = cy + 'px'; document.body.append(r); setTimeout(() => r.remove(), 700); } },
+    _pin() { return pin || [0, 0]; },
+    hideCursor() { cur.classList.remove('on'); pin = null; },
+    // zoom the window around a window-local focal point, keeping it at a chosen stage position
+    zoom(s, fx, fy, ms = 1200, to = null) {
+      if (s === 1.08 && fx == null) return setW({ tx: 0, ty: 0, s: 1.08 }, ms);
+      const ox = 320 + 640, oy = 56 + 400; // transform origin in stage px
+      const lx = fx - 640, ly = fy - 400;  // focal point relative to origin, unscaled
+      const [gx, gy] = to || [960, 470];
+      setW({ s, tx: gx - ox - lx * s, ty: gy - oy - ly * s }, ms);
+    },
+    dark(on) { document.body.classList.toggle('dark', on); },
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+data/
+node_modules/
+.vercel
+.env*
+variants/
+
+.superpowers/
+
+# Generated media: renders, screenshots and footage, re-creatable by the scripts next to them (kept on disk, not in git).
+# 2026-12-16: the landing page work (docs/landing/plan.md) and the round-5 theme stills.
+media/landing-stills/app/
+media/landing-stills/built/
+media/landing-stills/out/
+media/landing-stills/screens/
+media/landing-stills/guide/
+media/landing-footage/*.jpg
+media/landing-footage/*.mp4
+media/landing-footage/web/
+media/landing-footage/real/*.png
+media/round5-stills/out/
+media/round5-stills/glass/
+media/round5-stills/sbfloat/
+
+.DS_Store

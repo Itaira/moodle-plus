@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Moodle+ app mark (2026-11-10): a soft, round lowercase "m" in the app's blue→purple, with a rounded mortarboard
+       resting on its first arch. Full-bleed white tile; iOS/Android/macOS round the corners themselves.
+       Everything sits inside the maskable safe zone (central 80% circle). Source for icon-*.png (mac/make-logo.swift). -->
+  <defs>
+    <linearGradient id="m" x1="96" y1="420" x2="420" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4C6FF0"/>
+      <stop offset=".55" stop-color="#6A5AE0"/>
+      <stop offset="1" stop-color="#9A5BD8"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F3F2FB"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(0 -18)">
+  <!-- the m: three round-capped stems joined by two half-circle arches -->
+  <path d="M136 384V302a60 60 0 0 1 120 0v82M256 302a60 60 0 0 1 120 0v82" fill="none" stroke="url(#m)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- mortarboard: rounded diamond board + cap, tilted a little, on the first arch -->
+  <g transform="rotate(-8 190 196)" fill="#35307A" stroke="#35307A" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M190 150 L268 184 L190 218 L112 184 Z" stroke-width="18"/>
+    <path d="M150 204 v26 q40 22 80 0 v-26" stroke-width="10"/>
+    <path d="M190 184 L246 202 v40" fill="none" stroke="#8C7BF0" stroke-width="7"/>
+    <circle cx="246" cy="248" r="9" fill="#8C7BF0" stroke="none"/>
+  </g>
+  </g>
+</svg>
